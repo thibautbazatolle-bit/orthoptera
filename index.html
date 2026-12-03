@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2f5a22">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src https://cdn.jsdelivr.net https://xeno-canto.org https://*.xeno-canto.org; connect-src 'none'; font-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src https://thibautbazatolle-bit.github.io https://xeno-canto.org https://*.xeno-canto.org; connect-src 'none'; font-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Chants d'orthoptères — Hauts-de-France</title>
 <style>
@@ -774,8 +774,8 @@ audio.addEventListener("ended", ()=>{ setPlayIcon(false); onAudioEnd && onAudioE
 audio.addEventListener("pause", ()=>{ setPlayIcon(false); });
 audio.addEventListener("play", ()=>{ setPlayIcon(true); });
 function setPlayIcon(p){ $("qPlay").innerHTML = p ? ICON_PAUSE : ICON_PLAY; }
-// Sons servis par jsDelivr (copie dans le dépôt GitHub, rapide) ; xeno-canto en secours si la copie manque.
-const CDN = "https://cdn.jsdelivr.net/gh/thibautbazatolle-bit/orthoptera@main/sounds/";
+// Sons servis par GitHub Pages (copie dans le dépôt, rapide) ; xeno-canto en secours si la copie manque.
+const CDN = "https://thibautbazatolle-bit.github.io/orthoptera/sounds/";
 const fastSrc = rec => CDN + "XC" + rec.id + ".mp3";
 let curRec = null;
 function loadRec(rec){ curRec = rec; audio.src = fastSrc(rec); }
