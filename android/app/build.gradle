@@ -1,0 +1,72 @@
+plugins {
+    id "com.android.application"
+}
+
+// La page web de l'outil (index.html, à la racine du dépôt) est copiée dans l'appli à chaque compilation :
+// une seule source à maintenir pour le site et pour l'appli.
+def webAssetsDir = layout.buildDirectory.dir("generated/webassets")
+def copyWebApp = tasks.register("copyWebApp", Copy) {
+    from(rootProject.file("../index.html"))
+    into(webAssetsDir.map { it.dir("web") })
+}
+
+// Signature : la clé n'est jamais dans le dépôt. Elle est fournie par les secrets GitHub au moment de la compilation.
+def ksPath = System.getenv("ORTHO_KEYSTORE_PATH")
+def hasReleaseKey = ksPath != null && new File(ksPath).exists()
+
+android {
+    namespace "io.github.thibautbazatolle.orthoptera"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "io.github.thibautbazatolle.orthoptera"
+        minSdk 24
+        targetSdk 35
+        versionCode((System.getenv("ORTHO_VERSION_CODE") ?: "1").toInteger())
+        versionName "1.0." + (System.getenv("ORTHO_VERSION_CODE") ?: "1")
+    }
+
+    signingConfigs {
+        if (hasReleaseKey) {
+            release {
+                storeFile file(ksPath)
+                storePassword System.getenv("ORTHO_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("ORTHO_KEY_ALIAS")
+                keyPassword System.getenv("ORTHO_KEY_PASSWORD")
+                enableV1Signing true
+                enableV2Signing true
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            debuggable false
+            if (hasReleaseKey) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    sourceSets {
+        main.assets.srcDir(webAssetsDir.get().asFile)
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+}
+
+tasks.named("preBuild") { dependsOn(copyWebApp) }
+
+dependencies {
+    implementation "androidx.webkit:webkit:1.12.1"
+    implementation "androidx.activity:activity:1.9.3"
+    implementation "androidx.core:core:1.13.1"
+}

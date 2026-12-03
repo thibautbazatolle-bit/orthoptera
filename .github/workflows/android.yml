@@ -1,0 +1,84 @@
+name: Application Android
+
+# Fabrique l'appli à chaque modification de l'outil ou du projet Android, ou à la demande (onglet Actions).
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "android/**"
+      - ".github/workflows/android.yml"
+  workflow_dispatch:
+
+# Droits minimaux : lecture seule, sauf pour publier le fichier .apk dans « Releases ».
+permissions:
+  contents: read
+
+concurrency:
+  group: android-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+
+      - name: Vérifier que la clé de signature est configurée
+        env:
+          KS: ${{ secrets.ORTHO_KEYSTORE_BASE64 }}
+          PW: ${{ secrets.ORTHO_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KS" ] || [ -z "$PW" ]; then
+            echo "::error::Les secrets ORTHO_KEYSTORE_BASE64 et ORTHO_KEYSTORE_PASSWORD doivent être configurés pour signer l'appli."
+            exit 1
+          fi
+
+      - name: Compiler et signer l'appli
+        working-directory: android
+        env:
+          ORTHO_KEYSTORE_BASE64: ${{ secrets.ORTHO_KEYSTORE_BASE64 }}
+          ORTHO_KEYSTORE_PASSWORD: ${{ secrets.ORTHO_KEYSTORE_PASSWORD }}
+          ORTHO_KEY_PASSWORD: ${{ secrets.ORTHO_KEYSTORE_PASSWORD }}
+          ORTHO_KEY_ALIAS: orthoptera
+          ORTHO_VERSION_CODE: ${{ github.run_number }}
+        run: |
+          export ORTHO_KEYSTORE_PATH="$RUNNER_TEMP/ortho.jks"
+          echo "$ORTHO_KEYSTORE_BASE64" | base64 -d > "$ORTHO_KEYSTORE_PATH"
+          gradle --no-daemon assembleRelease
+          rm -f "$ORTHO_KEYSTORE_PATH"
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/chants-orthopteres.apk"
+
+      - name: Vérifier la signature
+        run: |
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$APKSIGNER" verify --verbose --print-certs "$RUNNER_TEMP/chants-orthopteres.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chants-orthopteres-apk
+          path: ${{ runner.temp }}/chants-orthopteres.apk
+
+      - name: Publier dans « Releases » (lien de téléchargement fixe)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v1.0.${{ github.run_number }}
+        run: |
+          gh release create "$TAG" "$RUNNER_TEMP/chants-orthopteres.apk" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Chants d'orthoptères $TAG" \
+            --notes "Appli Android. Pour l'installer : télécharge chants-orthopteres.apk sur ton téléphone puis ouvre-le." \
+            --latest

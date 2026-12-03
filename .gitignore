@@ -1,0 +1,9 @@
+# Compilation Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+# Clés de signature : ne jamais les mettre dans le dépôt
+*.jks
+*.keystore
+*.p12
