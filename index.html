@@ -2,163 +2,356 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Révision des chants d'orthoptères — Hauts-de-France</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f5a22">
+<title>Chants d'orthoptères — Hauts-de-France</title>
 <style>
   :root{
-    --bg:#f6f4ee; --card:#fffdf8; --ink:#1f2a1f; --muted:#6b7563; --line:#e3dfd2;
-    --accent:#3f6b2a; --accent-2:#e8f0dc; --ok:#2f7d32; --ok-bg:#e5f3e5; --ko:#b23a2b; --ko-bg:#f8e4e0;
+    --bg:#f3f1e8; --card:#fffdf7; --ink:#1d271b; --muted:#68725f; --line:#e2ddcd;
+    --accent:#2f5a22; --accent-h:#3d7a2c; --accent-2:#e6efd8; --sun:#e9b949;
+    --ok:#2f7d32; --ok-bg:#e3f2e3; --ko:#b23a2b; --ko-bg:#f8e2dd;
     --gr:#c9772b; --cr:#b59a1c; --sa:#3f8a4a;
+    --shadow:0 1px 2px rgba(30,40,20,.06),0 6px 18px rgba(30,40,20,.07);
+    --r:16px;
   }
   @media (prefers-color-scheme: dark){
-    :root{ --bg:#151913; --card:#1d2319; --ink:#e7ecdf; --muted:#9aa591; --line:#2f3829;
-      --accent:#8fc06d; --accent-2:#26331f; --ok:#7ccf80; --ok-bg:#1d3320; --ko:#f08a7a; --ko-bg:#3a201c; }
+    :root{ --bg:#121610; --card:#1b2117; --ink:#e7ecdf; --muted:#9aa591; --line:#2c3527;
+      --accent:#8fc06d; --accent-h:#a6d184; --accent-2:#25321e; --ok:#7ccf80; --ok-bg:#1c321f; --ko:#f08a7a; --ko-bg:#38201c;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25); }
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  .wrap{max-width:860px;margin:0 auto;padding:24px 18px 60px}
-  header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-  h1{font-size:1.45rem;margin:0;letter-spacing:-.01em}
-  h1 small{display:block;font-size:.85rem;font-weight:400;color:var(--muted);letter-spacing:0}
-  nav button{background:none;border:1px solid var(--line);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:.9rem}
-  nav button.on{background:var(--accent);border-color:var(--accent);color:#fff}
-  nav button.home{font-weight:600}
-  header{align-items:center}
-  .brand{display:flex;align-items:center;gap:14px}
-  .brand .logo{height:56px;width:auto;display:block;background:#fff;border-radius:8px;padding:3px}
-  @media (max-width:520px){ .brand .logo{height:42px} }
-  header{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
-  .card h2{font-size:1rem;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+  button{font:inherit;color:inherit}
+  a{color:var(--accent)}
+  .wrap{max-width:900px;margin:0 auto;padding:0 16px calc(40px + env(safe-area-inset-bottom))}
+
+  /* ---- barre du haut (pages internes) ---- */
+  .topbar{position:sticky;top:0;z-index:10;background:var(--bg);display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 0 10px;border-bottom:1px solid var(--line);margin-bottom:16px}
+  .topbar .back{display:inline-flex;align-items:center;gap:4px;border:0;background:var(--accent-2);border-radius:999px;padding:8px 14px 8px 10px;cursor:pointer;font-weight:600;font-size:.92rem}
+  .topbar .back svg{width:18px;height:18px}
+  .topbar .ttl{font-weight:700;font-size:1.08rem;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar .mini-logo{height:34px;width:auto;border-radius:6px;background:#fff;cursor:pointer}
+
+  /* ---- accueil ---- */
+  .hero{position:relative;margin:0 -16px 18px;padding:calc(26px + env(safe-area-inset-top)) 20px 30px;color:#fff;
+    background:linear-gradient(160deg,#2f5a22 0%,#3f7a2b 55%,#6c9a35 100%);border-radius:0 0 28px 28px;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:rgba(233,185,73,.22)}
+  .hero::before{content:"";position:absolute;left:-40px;bottom:-90px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.07)}
+  .hero .logo{position:relative;z-index:1;display:inline-block;background:#fff;border-radius:14px;padding:6px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+  .hero .logo img{display:block;height:74px;width:auto;border-radius:8px}
+  .hero h1{position:relative;z-index:1;margin:16px 0 4px;font-size:1.75rem;line-height:1.15;letter-spacing:-.015em}
+  .hero p{position:relative;z-index:1;margin:0;opacity:.88;font-size:.98rem}
+  .hero .stats{position:relative;z-index:1;display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .hero .stats span{background:rgba(255,255,255,.16);border-radius:999px;padding:4px 12px;font-size:.84rem}
+  .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media (max-width:560px){ .tiles{grid-template-columns:1fr} .grpcards{gap:6px} .gc span{font-size:.85rem;padding:6px 8px} }
+  .tile{position:relative;display:flex;gap:14px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:18px 16px;cursor:pointer;box-shadow:var(--shadow);transition:transform .12s,border-color .12s;min-height:104px}
+  .tile:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .tile:active{transform:scale(.985)}
+  .tile .ic{flex:none;width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff}
+  .tile .ic svg{width:28px;height:28px}
+  .tile .t{font-weight:700;font-size:1.08rem;display:block}
+  .tile .s{font-size:.86rem;color:var(--muted);display:block;line-height:1.35;margin-top:2px}
+  .tile .badge{display:inline-block;margin-top:6px;font-size:.74rem;font-weight:600;background:var(--accent-2);color:var(--accent);border-radius:999px;padding:2px 9px}
+  .ic.c1{background:linear-gradient(135deg,#2f5a22,#5f9a3a)}
+  .ic.c2{background:linear-gradient(135deg,#c9852b,#e9b949)}
+  .ic.c3{background:linear-gradient(135deg,#2c6f73,#4aa3a0)}
+  .ic.c4{background:linear-gradient(135deg,#a33a2b,#d9694f)}
+  .foot{font-size:.78rem;color:var(--muted);margin-top:22px;line-height:1.45}
+  .foot a{color:inherit}
+
+  /* ---- composants ---- */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+  .card h2{font-size:1rem;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
   .card h2 .links{font-weight:400;font-size:.85rem}
-  .card h2 .links a{color:var(--accent);cursor:pointer;margin-left:10px;text-decoration:underline}
+  .card h2 .links a{cursor:pointer;margin-left:12px;text-decoration:underline}
+  .step{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:.8rem;margin-right:8px;flex:none}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-size:.95rem;user-select:none}
-  .chip.on{background:var(--accent-2);border-color:var(--accent);color:var(--ink);font-weight:600}
-  .chip .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
-  .splist{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:4px 14px;max-height:340px;overflow:auto;padding-right:4px}
-  .splist label{display:flex;gap:8px;align-items:flex-start;padding:4px 2px;cursor:pointer;font-size:.94rem}
-  .splist label input{margin-top:4px}
-  .splist .sci{color:var(--muted);font-style:italic;font-size:.82rem;display:block}
-  .splist .grp{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);grid-column:1/-1;margin-top:8px;border-bottom:1px solid var(--line);padding-bottom:2px}
+  .chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:.92rem;user-select:none}
+  .chip.on{background:var(--accent-2);border-color:var(--accent);font-weight:600}
+  .chip.sm{padding:5px 11px;font-size:.85rem}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
   .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  .primary{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:12px 22px;font:inherit;font-weight:600;cursor:pointer}
+  .primary{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:13px 22px;font-weight:650;cursor:pointer}
+  .primary:hover:not(:disabled){background:var(--accent-h)}
   .primary:disabled{opacity:.45;cursor:not-allowed}
-  .ghost{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 16px;font:inherit;cursor:pointer}
+  .primary.block{width:100%}
+  .ghost{background:none;border:1px solid var(--line);border-radius:12px;padding:10px 16px;cursor:pointer}
   .muted{color:var(--muted);font-size:.9rem}
-  .progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:4px 0 16px}
+  .err{color:var(--ko);font-size:.9rem;margin-top:8px}
+  .hidden{display:none!important}
+  .sticky-cta{position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,transparent);z-index:5}
+
+  /* familles */
+  .fams{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+  .fam{display:flex;flex-direction:column;gap:2px;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;cursor:pointer}
+  .fam.on{border-color:var(--accent);background:var(--accent-2)}
+  .fam .n{font-weight:700}
+  .fam .l{font-style:italic;font-size:.85rem;color:var(--muted)}
+  .fam .k{font-size:.8rem;color:var(--muted)}
+
+  /* liste d'espèces à cocher */
+  .splist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 12px}
+  .splist label{display:flex;gap:10px;align-items:center;padding:6px;border-radius:10px;cursor:pointer;font-size:.94rem}
+  .splist label:hover{background:var(--accent-2)}
+  .splist input{width:18px;height:18px;accent-color:var(--accent);flex:none}
+  .splist img{width:46px;height:34px;object-fit:cover;border-radius:6px;flex:none;background:var(--line)}
+  .splist .sci{color:var(--muted);font-style:italic;font-size:.8rem;display:block;line-height:1.25}
+  .splist .grp{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);grid-column:1/-1;margin-top:8px;border-bottom:1px solid var(--line);padding-bottom:3px}
+
+  /* fiches espèces (Écouter / du moment) */
+  .spgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+  .spcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .spcard .ph{position:relative;aspect-ratio:4/3;background:var(--accent-2)}
+  .spcard .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .spcard .ph .grp{position:absolute;left:10px;top:10px;font-size:.72rem;font-weight:600;color:#fff;border-radius:999px;padding:2px 9px}
+  .spcard .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .spcard .name{font-weight:700;font-size:1.02rem;line-height:1.25}
+  .spcard .sci{color:var(--muted);font-style:italic;font-size:.86rem}
+  .tags{display:flex;flex-wrap:wrap;gap:4px}
+  .tag{display:inline-block;font-size:.72rem;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .tag.ok{border-color:var(--ok);color:var(--ok)}
+  .recs{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+  .mini{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:none;border-radius:999px;padding:6px 12px 6px 9px;cursor:pointer;font-size:.85rem}
+  .mini svg{width:14px;height:14px}
+  .mini.playing{background:var(--accent);border-color:var(--accent);color:#fff}
+  details.more{font-size:.86rem}
+  details.more summary{cursor:pointer;color:var(--accent);font-weight:600;list-style:none}
+  details.more summary::-webkit-details-marker{display:none}
+  details.more summary::before{content:"＋ "}
+  details.more[open] summary::before{content:"－ "}
+
+  /* filtres repliables */
+  .filters summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  .filters summary::-webkit-details-marker{display:none}
+  .filters summary .cnt{font-weight:400;color:var(--muted);font-size:.88rem}
+  .flabel{font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 0 6px;display:flex;justify-content:space-between}
+  .flabel a{text-transform:none;letter-spacing:0;cursor:pointer;text-decoration:underline}
+
+  /* écologie */
+  .eco{margin-top:4px;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.86rem}
+  .eco div{margin:3px 0}
+  .eco .lab{color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;margin-right:6px}
+  .months{display:inline-flex;gap:2px;vertical-align:middle;flex-wrap:wrap}
+  .months i{font-style:normal;font-size:.68rem;width:1.6em;text-align:center;border-radius:3px;padding:1px 0;background:var(--line);color:var(--muted)}
+  .months i.on{background:var(--accent);color:#fff}
+  .months i.t{background:var(--accent-2);color:var(--ink);outline:1px dashed var(--accent)}
+  .mtag{display:inline-block;font-size:.74rem;padding:1px 8px;border-radius:999px;background:var(--accent-2);margin:2px 4px 0 0}
+
+  /* espèces du moment */
+  .monthnav{display:flex;align-items:center;justify-content:center;gap:12px}
+  .monthnav .mname{font-weight:750;font-size:1.35rem;min-width:7em;text-align:center}
+  .round{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:1.3rem;line-height:1}
+  .msum{text-align:center;margin-top:6px}
+  .sec-t{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 2px 8px;display:flex;align-items:center}
+
+  /* quiz pièges */
+  .presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+  .preset{border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;background:var(--card);display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left;box-shadow:var(--shadow)}
+  .preset:hover{border-color:var(--accent)}
+  .preset .t{font-weight:700}
+  .preset .s{font-size:.83rem;color:var(--muted);line-height:1.35}
+  .preset .faces{display:flex;margin-top:4px}
+  .preset .faces img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--card);margin-right:-8px;background:var(--line)}
+  .preset .go{margin-top:6px;font-weight:650;color:var(--accent);font-size:.9rem}
+
+  /* quiz */
+  .progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0 16px}
   .progress i{display:block;height:100%;background:var(--accent);transition:width .3s}
-  .player{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 0 8px}
-  .play{width:96px;height:96px;border-radius:50%;border:0;background:var(--accent);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.12)}
-  .play svg{width:38px;height:38px}
+  .player{display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 0 6px}
+  .play{width:104px;height:104px;border-radius:50%;border:0;background:var(--accent);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px var(--accent-2),0 10px 24px rgba(0,0,0,.15)}
+  .play svg{width:40px;height:40px}
   .bar{width:min(420px,100%);height:5px;background:var(--line);border-radius:3px;overflow:hidden}
   .bar i{display:block;height:100%;width:0;background:var(--accent)}
   .answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:16px}
-  .ans{text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:11px 14px;font:inherit;cursor:pointer}
+  .ans{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;cursor:pointer}
   .ans:hover:not(:disabled){border-color:var(--accent)}
   .ans .sci{display:block;font-size:.8rem;color:var(--muted);font-style:italic}
-  .ans .ansimg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:7px;margin:0 0 8px}
+  .ans .ansimg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;margin:0 0 8px}
   .ans.good{background:var(--ok-bg);border-color:var(--ok)}
   .ans.bad{background:var(--ko-bg);border-color:var(--ko)}
   .ans:disabled{cursor:default}
-  .feedback{margin-top:14px;padding:12px 14px;border-radius:10px;display:none}
+  .feedback{margin-top:14px;padding:12px 14px;border-radius:12px;display:none}
   .feedback.good{display:block;background:var(--ok-bg)}
   .feedback.bad{display:block;background:var(--ko-bg)}
-  .credit{font-size:.8rem;color:var(--muted);margin-top:6px}
+  .credit{font-size:.78rem;color:var(--muted);margin-top:6px}
   .credit a{color:inherit}
-  .score{font-size:2.4rem;font-weight:700;margin:4px 0}
-  table{width:100%;border-collapse:collapse;font-size:.92rem}
-  td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-  th{font-weight:600;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
-  .lib-sp{border-bottom:1px solid var(--line);padding:12px 0}
-  .lib-sp:last-child{border-bottom:0}
-  .lib-sp .name{font-weight:600}
-  .lib-sp .sci{color:var(--muted);font-style:italic;font-size:.88rem}
-  .lib-recs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-  .mini{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:4px 12px 4px 8px;cursor:pointer;font:inherit;font-size:.85rem}
-  .mini.playing{background:var(--accent-2);border-color:var(--accent)}
-  .tag{display:inline-block;font-size:.72rem;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:6px;vertical-align:1px}
-  .presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-  .preset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card);display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
-  .preset:hover{border-color:var(--accent)}
-  .preset .t{font-weight:650}
-  .preset .s{font-size:.82rem;color:var(--muted);line-height:1.35}
-  .preset .dots{display:flex;gap:4px}
-  .preset .dots i{width:8px;height:8px;border-radius:50%;display:inline-block}
-  .tip{margin-top:10px;padding:10px 12px;border-left:3px solid var(--accent);background:var(--accent-2);border-radius:6px;font-size:.9rem}
+  .score{font-size:2.6rem;font-weight:800;margin:4px 0}
+  .tip{margin-top:10px;padding:10px 12px;border-left:3px solid var(--accent);background:var(--accent-2);border-radius:8px;font-size:.9rem}
   .tip ul{margin:4px 0 0;padding-left:18px}
-  .eco{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-size:.9rem}
-  .eco div{margin:2px 0}
-  .eco .lab{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;margin-right:6px}
-  .months{display:inline-flex;gap:2px;vertical-align:middle}
-  .months i{font-style:normal;font-size:.7rem;width:1.55em;text-align:center;border-radius:3px;padding:1px 0;background:var(--line);color:var(--muted)}
-  .months i.on{background:var(--accent);color:#fff}
-  .months i.t{background:var(--accent-2);color:var(--ink);outline:1px dashed var(--accent)}
-  .mtag{display:inline-block;font-size:.75rem;padding:1px 8px;border-radius:999px;background:var(--accent-2);margin:2px 4px 0 0}
-  .monthnav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .monthnav .mname{font-weight:650;font-size:1.05rem;min-width:7.5em;text-align:center}
-  .monthnav .ghost{padding:6px 12px}
-  .nowlist{margin-top:10px;font-size:.92rem;line-height:1.7}
-  .nowlist .late{color:var(--muted);font-style:italic}
-  .hidden{display:none!important}
-  .err{color:var(--ko);font-size:.9rem;margin-top:8px}
+  table{width:100%;border-collapse:collapse;font-size:.92rem}
+  td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{font-weight:600;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+  .confirm{background:var(--ko-bg);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+  /* sections repliables */
+  details.sec>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;margin:-2px 0}
+  details.sec>summary::-webkit-details-marker{display:none}
+  details.sec>summary .sum{font-weight:400;color:var(--muted);font-size:.86rem;display:flex;align-items:center;gap:8px;text-align:right}
+  details.sec>summary .sum::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px 4px;transition:transform .15s;flex:none}
+  details.sec[open]>summary .sum::after{transform:rotate(-135deg);margin-bottom:-2px}
+  details.sec[open]>summary{margin-bottom:12px}
+  .links-row{font-size:.85rem;margin:-4px 0 8px}
+  .links-row a{cursor:pointer;text-decoration:underline;margin-right:14px}
+  .grpcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .gc{position:relative;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);cursor:pointer;padding:0;text-align:left}
+  .gc img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(.85) opacity(.6);transition:filter .15s}
+  .gc span{display:block;padding:8px 10px;font-weight:700;font-size:.95rem}
+  .gc small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+  .gc.on{border-color:var(--accent)}
+  .gc.on img{filter:none}
+  .gc.on::after{content:"✓";position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem}
+  .bigpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .bp{position:relative;border:0;border-radius:20px;overflow:hidden;cursor:pointer;padding:0;text-align:left;box-shadow:var(--shadow);min-height:170px;background:#333;color:#fff}
+  .bp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .bp::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,.05) 65%);z-index:1}
+  .bp .tx{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;height:100%;min-height:170px;padding:16px 18px}
+  .bp .t{font-size:1.4rem;font-weight:800}
+  .bp .s{font-size:.88rem;opacity:.9}
+  .bp:active{transform:scale(.985)}
+  .bp.all{background:linear-gradient(135deg,#2f5a22,#6c9a35)}
+  .bp.all::before{display:none}
+  /* quiz par espèces : liste simple */
+  .selbar{position:sticky;top:64px;z-index:6;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px 10px 16px;box-shadow:var(--shadow)}
+  .selbar strong{font-size:1.25rem}
+  .selcount{white-space:nowrap}
+  .selbtns{display:flex;gap:6px}
+  .pill{border:1px solid var(--accent);background:none;color:var(--accent);border-radius:999px;padding:7px 14px;font-weight:600;cursor:pointer;font-size:.9rem}
+  .pill:active{background:var(--accent-2)}
+  .hint{margin:10px 2px 10px;font-size:.85rem}
+  .refine{padding:12px 16px}
+  .plist{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+  .plist .gh{font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 4px 2px;display:flex;align-items:center;justify-content:space-between}
+  .plist .gh a{text-transform:none;letter-spacing:0;font-size:.82rem;cursor:pointer;text-decoration:underline;color:var(--accent)}
+  .prow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:11px 14px;cursor:pointer;min-height:56px;transition:background .1s,border-color .1s}
+  .prow .ck{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:transparent;font-weight:800;font-size:.85rem}
+  .prow .nm{flex:1;min-width:0}
+  .prow .nm b{display:block;font-weight:650;line-height:1.25}
+  .prow .nm i{display:block;font-size:.8rem;color:var(--muted);line-height:1.25}
+  .prow .st{flex:none;font-size:.72rem;color:var(--muted);text-align:right;max-width:34%;line-height:1.2}
+  .prow.on{background:var(--accent-2);border-color:var(--accent)}
+  .prow.on .ck{background:var(--accent);border-color:var(--accent);color:#fff}
+  .seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;margin-bottom:8px}
+  .seg button{flex:1;border:0;background:none;border-radius:9px;padding:8px 4px;cursor:pointer;font-size:.9rem;color:var(--muted)}
+  .seg button.on{background:var(--accent);color:#fff;font-weight:650}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div class="brand"><a href="https://www.picardie-nature.org/" target="_blank" rel="noopener" title="Picardie Nature"><img class="logo" src="https://www.picardie-nature.org/pix/logo_top-2023.png" alt="Picardie Nature"></a>
-    <h1>Chants d'orthoptères<small>Révision — espèces des Hauts-de-France · sons <a href="https://xeno-canto.org" target="_blank" rel="noopener" style="color:inherit">xeno-canto.org</a></small></h1></div>
-    <nav><button id="tabHome" class="home" title="Revenir à l'accueil">⌂ Accueil</button> <button id="tabQuiz" class="on">Révision</button> <button id="tabLib">Écouter</button></nav>
-  </header>
 
-  <!-- CONFIGURATION -->
-  <section id="setup">
-    <div class="card" id="nowCard">
-      <h2>Les espèces du moment <span class="muted" style="font-weight:400">qui chante ce mois-ci ?</span></h2>
+  <!-- ===== ACCUEIL ===== -->
+  <section id="home">
+    <div class="hero">
+      <a class="logo" href="https://www.picardie-nature.org/" target="_blank" rel="noopener" title="Picardie Nature"><img src="data:image/jpeg;base64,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" alt="Picardie Nature"></a>
+      <h1>Chants d'orthoptères</h1>
+      <p>Apprendre à reconnaître à l'oreille les criquets, grillons et sauterelles des Hauts-de-France.</p>
+      <div class="stats" id="heroStats"></div>
+    </div>
+    <div class="tiles">
+      <button class="tile" data-go="listenPick">
+        <span class="ic c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2.5" y="14" width="5" height="7" rx="2"/><rect x="16.5" y="14" width="5" height="7" rx="2"/></svg></span>
+        <span><span class="t">Écouter</span><span class="s">Criquets, sauterelles ou grillons : leurs chants, à filtrer par milieu, période et statut régional</span></span>
+      </button>
+      <button class="tile" data-go="now">
+                <span class="ic c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+        <span><span class="t">Les espèces du moment</span><span class="s">Qui chante ce mois-ci ? Écoute-les et lance le quiz du mois</span><span class="badge" id="nowBadge"></span></span>
+      </button>
+      <button class="tile" data-go="qPick">
+        <span class="ic c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+        <span><span class="t">Quiz par espèces</span><span class="s">Choisis un groupe, puis touche les espèces à réviser</span></span>
+      </button>
+      <button class="tile" data-go="traps">
+        <span class="ic c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span>
+        <span><span class="t">Quiz piège</span><span class="s">Les espèces qu'on confond le plus souvent, avec des repères d'écoute</span></span>
+      </button>
+    </div>
+    <p class="foot">Enregistrements : <a href="https://xeno-canto.org" target="_blank" rel="noopener">xeno-canto.org</a>, sous licences Creative Commons indiquées pour chaque son (le plus souvent BY-NC-SA). Photos : Wikimedia Commons. Usage personnel et non commercial. Une connexion internet est nécessaire pour écouter les sons.</p>
+  </section>
+
+  <!-- barre commune aux pages internes -->
+  <div class="topbar hidden" id="topbar">
+    <button class="back" id="backBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span id="backLbl">Accueil</span></button>
+    <span class="ttl" id="pageTitle"></span>
+    <img class="mini-logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCACjANgDASIAAhEBAxEB/8QAHAAAAQUBAQEAAAAAAAAAAAAAAAIEBQYHAwgB/8QAWBAAAQIFAgEGCAoGBAcRAAAAAgEDAAQFBhEHEiETFCIxMkEIGEJRUmFxlBUzU1VyorHR0uEWI2KBkaF0grLBNDc4VFaStCQlNTZDRFdjc5OVo7XT1PDx/8QAGAEBAQEBAQAAAAAAAAAAAAAAAAIBAwT/xAAuEQACAgAEBQIDCQAAAAAAAAAAAQIRAxIhMQQTQVGhImEycbEjQoGRwdHh8PH/2gAMAwEAAhEDEQA/APZcI3QGUcTKAOm6E8qMIFlwu0W3+cHNi+U+r+cAL5UYOVGEc0L5X6v5wc1L5b6v5wAvlRg5UYRzUvlvq/nBzUvlvq/nAC+VGDlRhHNS+W+r+cHNS+W+r+cAL5UYOVGEc1L5b6v5wc1L5b6v5wAvlRg5UYRzUvlvq/nBzUvlvq/nAC+VGDlRhHNS+W+r+cHNS+W/l+cAL5UYOVGEc1L5b6v5wc1L5b6v5wAvlRg5UYRzUvlvq/nBzUvlvq/nAC+VGDlRhHNS+W+r+cHNS+W+r+cAL5UYOVGEc0L5X6v5wc2L5T6sAdwKFwz6QntKO4FAHWCCCAODxQiUHcauebgkfXo+yHxRfS/uSAHEEEEAEEEEAEEEEAfEiGvC4JC16G5WqmatybLrQOmnkI44Le5fUm7K+yK/bWpVt1i5p+1jfKn12SmHGDk5rAq9tJU3NF1Gi4ynlY7ozS0KjWNQaFf2k9wkQVGRNxJKYfzu2cqqt7+tcCQhgvKFfVxqji8RdDWL7vqhWbL0l+rPYaqc63KtmJJtHdxVwlXyE4Z9sZR4Q2pFSsnVK0zk3D5tLyzj06yi9F9p1xBIVTzpyWR8y/zk6VpBUbm0modr39Pvy09SZo1l3ZV0XCRjiIgpKip2er0cD5sRFao2fJ6121TrjsyZabqVNcckXmZo1HIiXFslTPFC4j6QnFRo44jxGtC3XxqOtC1nsy223FKn1NouckPFDJ5djCp7CH+B+qIXVLU6ap2t9oWdSXhQAqDKVJOOCV/9WIL7AcU/ao+aJ64LCtmQp9BvW6keeqFo0ttTNp9UbeVgdyZRUyWDyo8UznpZ6ohC0vpN96hUPV2nV11mTmVlZ85NWEUjcaENqIaFgewKEOF6i48eBUbPmbLv4Lxcl5hI6o2zZMvyZP1IH5maVV4ttA2exET9ohX/AFPXFwU2+VRtTHeQqSJniqJjK/zT+MZjcFq2/S9Up/VWfuB7lKPTVOYkcIvJDyZghIuc8RQ8DjpF390ZlpPqVPVrUK69S7nM5ehUulLLtsiqkMvyjzattgnlGXJrkvKLzJGJXsVzcjqXX6HqH90feuMU0d1Xr+pt7zTElSZelW/T2lcmCJVefdIsi2G7gI54mvRXsYz59qiWqO0JqatH2CCCMLCCCCACCCCAOcwO5pcdacUhuyUOj7C+yI+XgB+EEAQQA2ehch8Uf0l+xIQ9Cqb8Sf01+xIAdQQQQAQQQQB8VIza8Lnm66NRoNkVpqn3lR5hHfg+cwPOQTrFUXKE2YllCHq6OVDPCz3u9dMvR1m7QYkJucZXccnOISJMD3iBoSbT8yrkftTL9WtOq3qBSaLfFCl3LfvGUlxIpZx3aS4XcgcomNpiWdpcO10sd1I5YjdUjlqto5P3utOvCkmzQLsVpg5+WN5VaV1BHODDKiY9SEKdLaPV1xo118pKUKv1G1GKe/dUtLArqgyBuvE2iGLTiD0l3DlEHPl8PPEUVsVaoBa93VOpJQrmp4MjVlZdyxNNZTlGXEyg46RKPXtJe/rjPPCNbr1i3zStUbaceRtxBk6k0meTc2rkRcRPIIeHqIB71it9Dk6w05UT56xzU9o0OolMpwtnTai2xVJFwsiQqqAQieMj8a2aFj1cU6+mkTFtWfYlzX7Sq2/U6JUScqQS6to2UsgISqyqbl/WZXaq8Oofas3fDVn1G0ys1FkqPM3fLOvSIqyjQPTOGy3EopjlNxN9fSL1xmulWnV9y2kN92nWKesoU4iLTWScHJvIK78Ki42LtaRCz6UNKIedTXXTyTEnWq/q34NNxKw1ylZWZdDkm/LQHgeQBRP+rXYnpY9cSWkE/Pac+DyVTu+WmJTmCvusSrwK26IkeG21RUyKkarjKeX5ohrImJvQnQWYqFySX++87PmUvI70VeUIUEBIkVU7LamvHs8OuHdqUKs6w6DPFcVceYnapUjmmnka3A2LZoCNo3lE2dBeCL2ulxXr36GK7T+9RC+D3LTupFtahv3I+ZDXX22XHm0xsNAJeii+juDCfRi00K1NL29NK/p+FY5xJ07a/W6g2aCQO53ISnhRynJ429LbtwXHrqetTy6O6Q0ixbZfeGYqpOrMz6JsNxB2q6vDsqW4RTiu0Ux64eWJRLStnQuVte95l+Qn7sPlVlZdCKccIiHkhARQl8kO0m3cuC68Q9zFp6XulqUGj39PNTLWnuidLdkWJp/bz99EOdnCxhXSVU2tjt49XRFM9HqjZKNfVtWq9TNPLemZi67oeeRuadBxSE5gl3PPPPLnq6SrjcQiO3hjhwojel2kE5+j1GCaqlzVDazzdkkenndy9EVJNoMp39YefjjMZpbtUkrLv6YtHSK2SrFxEZS01U6q6rqNYVEcAEBG0FsSHiZY3Y7025bmRvD3f8fI9bR9ig2zfdGWoytpzNxt3BcuF518HSyk22qL08qKbAEerpLu/euIvvdHI90ZJ7H2CCCBQQQQQAk+wvsiPl4kD7C+yI+XgB6EEAQQBwehVN+JP6a/YkJehVN+JP6a/YkAOoIIIAISZCKdIkH2wqGFap9PqlKmKfU5Rqdk3m1F5hwN4mPXjH2QBlWores1uXElWtGdbuWiuObjpkww0jrCd4ISIKkPmLO70s4yste1sXHe9t0+t0at1uzbgBlFKVSaPklXivJuiK7Swq8Dx7U7kplq0XTi2byGbtrVeborLLypMUeZnQRtcLhWlF5EUfN0kUh86LGi6mWrVLqpUtO2rdM7RarLpykq+xMkku+K4Xa4IrgkXuLC/vThHQ80Vaf7nPTah3sloVCj6lVGQrBzKmyPJDnLBBtITVBFCzx7u/r7kqOg/wCmspVa9p9eNOfn6RSf8DnpttSFwN+ABFJMOCo9JPRxj1Jbm11JktK5p6aKlzV3yrZG3yIKTU1sLKCoog9IhynDHFe7uzljV67rl0/m7hteSYlqzbzorWaW80rjb7JIqcoHUY7VFVUdybR3cVwOc3JbUa3Llqnblq6pPu2olf8Ag65KI4j7e0MuNIYgqlsVR5QFEg4ivRLbx4YVVrX1NBrVXdPKu4jgNSzD9LeNEQ3MMAror58ruJPYX7s8kpaS1uel72tGfW173o7jYzAmauAQcdpIqJxTtJ1dyiSY2rGkVOiWrdVyTtRkJthy+qJIuyKmBm0rRm0QiStqvZ6aqJcevr4cN9gpNvMv9KJ4QtMn9WLMoFcsLNXlJWafbdYaJEMlJRBDwqp1bF/qnnq4w21MvCb0d0toFgUVwRuB2R3PPhxSXRSVXDHPeRqaD7Mwz0Vrs7pLprVSu2kzskb1abZk5Z8FbJ0iAUMkynYERypJ6PrjRtSdKaRdOodNvav1gGKdTZVtt6UIEEHFbMzFScUsCC7+I47uvjw3bR7EU5JyjuydolDobGmdutXnLU9xKXIy7rrtS2qLLwtjuNSPgK7sxW63ZVAn7pm9XGLmaEvg5fg96Z2rJyriNqAP5VekKdaD6S574qt26U3xqDqzNTV1TvN7SlphOatDM7uUZROCNgK9El8olx1+ViNluy06TcdmzNpTbZS9NeZFpBl8CrSAqKG3gqcNqY4d0Tsdks/TY826a1+x7JuRSpDdU1CvWfcUEmWW+TaEjXpI2rnSyvlHhej3om7O8tUa3kps63XZCi2/WLmbJmbGTfEX3FMdu0XFQScP2D2u5etabKaEs29brsrZNxTNOrM24Lc1V3wQ3kl+O9trZt5PK4XKLu4Yzx4XjTrTm3bJZV2Sl3JuqO/4RUpteUmXVXr6S9lP2U/n1xraIwoTWkkUPT1ietWtu2np/prPMSgP7J24q4qs8ugquSREFCcT0UFUTj1DklTcViuW7c8pU6vP0OZBZOtU8v10oSpk217Lza+U2XDj5K9EsKkWPriGd8NUtD7BBBGHQIIIIASfYX2RHy8SB9hfZEfLwA9CCAIIA4PQqm/En9NfsSEvQqm/En9NfsSAHUEEEAfF64hLvG5ypK/oo9SmqgioqJUW3CaIfNkFRRX9y/3xNr1xU9S6TOVOirze85u1WWUUn5lnk0RR4cSI8KKJ6lTrgTPYziSti8rpvFuW1N05tOfpqgSOViTcQHRVEXanb5QkXgmNqdfq4uLz1J06tQDsGqW/XqTItZabWWlFl20RCzvbITEsbuO4e1688YayLYooG9eszrfXKxSaY/h8ucuMBvBUXYakRKQrw4InSz0Y1Gg3rSLttKfrduuN80lzMAmqk2TDCmKIu9VVM7E7+rqxwi2eaG3v+ZR2dMr9o1Zl5+y9UKj8HOqhFLVjdMogLheCLwL+Al6+9LnWK7p5YVVmJmpztHpFVqIi5MmjaC7MYyiESCirjrigUbTuvXtVAumv6rTFXpPKqTTFEMmWC2kqKIqJYFExjgikvnzxVdd1Kt+9b8krCo1mtXhIDMi3OTjwoTUuOdputqqLwEd3Tym7GBznMNwmort26lks5vS6RnaxdtiMy87POSylOS9Je3uEGUVUFjciCqqncifxXjS6LP2Re2s1NvK0bsco1dQ0aqNNnpdQKdaRNiimVxv2jjbleyK4TbxnK+emWh88dXpto1UZ6cYJs3JMHnGxBSRdqm4XJjkhToiu7h1eevWzcul91z03qBW7DnKIVJIZz4WNSFpx1DTan6shRx1SxgVEvv33Mctoui2araZT19ak0CrVGeYbtuls5flyNd5ub9yigqm3BbQRVz5MQFz25zS+JrULVe6pdy2pGdzRpBlXHG1LK8khAidpEHKiKLuLrXCYV3UitfXWlFVnKbdgUihK4bYAQtjUXFHKgIIpKSptwi9Htqnfwh7Xva3LjsmasazLMpNMr7BbmaHW20Jl1RXpGKkn6x1B4rvwXtRIamPI3ffyWi9NQafdOks/WLcfqcpTknpaWmp3kyYJGSeBHibLr4CWFX1xqdHp0hS5BuTp0s2xLAibADqxGeaZPX5P01+2tQrEk5KSJhWAelHmCl3G8KKtm0LiqOR9FNvqSLRZ1pfouvN2LgrU7T2hVuTkptwDblgXGBQkFDLGMDuJcD/GJZ3hb1J+oTkrIST07OzDctKsApuuumggAonFVVeGIq1h6jWne07OStuTr80cnhXCWUdAMLwRd5Cg8e4coXDq4ROXbRJW5LZqFBnSMZeelzYMm8IQ7kxuTPenWkZdopovUNOrpm6oV2PTco62rYyrLCtg95icRVVOjxxjz9fcpVQnKedUtC7ag2PLXQstPys49SLgkFUpCqS6frGl9Ak8tte8V/viAo+o89b081QdT5NujTilybFWaytPnPMqGvxZ9eRLzd2cRqXCGdTp8jVJF2SqMmxNyryYcZeBDAk9aLwjL7lOGtoXJTcpOywTEnNMzLJpkXWjQxJPUqcI78VXCx5vvbSmxqrqHJ21aEpMSs2LgzFcKVfJZaUlsr0CRc7XT6gAVT0sYj0Yw03LsNsMALbTYoIgKYREROCIkGhCbldo7QQQRh0En2F9kR8vEgfYX2RHy8APQggCCAOD0KpvxJ/TX7EhL0LkPij+kv2JADmCCCACGlSkZKpSqylQkpabYJUVWn20MFVPOioqQ7ggDHNXrV0/p0lITFdZmWKS3MZl7do7INjUZpeG5QBBVw9vDrTHn48ZG7ZSyaxUqDp3OUeqPskykwlLkFVmXlWk7JzGwhwKEKoiZXpd3HjpBScqU6M6UuyU2AKAPKCb0BVyooXXiOcvT5OWm5qbYlmmn5wkKZdEcE6qCgopL1rgRREirOXLMtse65G5LhrljUS1JZqyaMycpMTguqAEScFARRMEhdPPHiPSVelhYKn6kja+klXuuUsumW9T3ZsWKBLgGzn2c4cMRROGEUuvpYL2rs1AodJoNIbpNJkGpWSbRURkB4LnrVc8SVe9VhhdtnUO7kpzdflCmZeQf5w3LKWGjNEwm8fKRPRzj2wtEZJ5dHqUCzL5umjaDTt93uozM4qnMSbasi1lo1EWQVBROCkuULHZKONZvhx/weBujUW2JSYdnDFApggQNv5cyyuCUlHopv6+714jT7it6kV6VlpOqyyTEpLTITKS6/FuEKLtQk6iROvHqTu4KXNQKVc1NSmVmUGblBfbe5Mk4KQGhJlPNwwqd6L6420bklVX0Mlu/Uuq2dZGntSpNtStOptWUOdy3JrslmtoqjQYxtUhIlRceR1RZarUqfPayvUO4rPkRbkKalUplZMEJ1zkyHftJEyO0i7OfIz5Qxe7holLuClnTavItTsqaoqtuD1Ei5QkVOIqncqQ8elZZ40J5hpxQQhRSBFVEJMEiL6++Ms3I+5mNNZvG95OTq9Su1606fUR5SnUumo2kybSjuE3HjRV3qPFRBMIPr6uNr3HP0e6KRTmbwlrzt+rzLkm1NKbZTUlMA2TiCRN8HBVBLrRCH2RMN6RWoshzaccq9QfawkpOzM+4UxIiK5AWCRURtB4YwnHHS3RJSem1lSM5JT1NoMvITsjLkxLTMtkHGxUFDdlOBHtJcESKsbaJyT3/UuBpuBR48UxwVUX+KRTJq7FtSYSUvJ7kpFxxG5StbMMuZ6gfxwac/awgF1pt7KMGdKJVo+jfN/cn8n8PuIP8kRf5x8c0Y0+feSZqVLmqo/3uz1RmHiX27jxGaFtzeyHFc1csGlkDIV9iqzbifqpWl5nHHF8ycnlM+1UiJSb1MvlOSlJN2xKG7xWbmcOVN0PMLfZZVe/d0h7ovlv23QLeZJihUaQpoFjfzZgW1L1kqJkv3xMcYyzcje7ICzLWpFp0n4OpEuogRq4+84W96YcXtOOF1ka96//AJE/BBApKtEfYIIIwoSfYX2RHy8Pz7Cwwl4AehBAEEAcHoXIfFH9JfsSEPQuQ+KP6S/YkAOYRBBABHnrwldU7wse9ZOl29NyzMs9IC+aOS4mu9TMc5X6KR6FjPtSNJbUvysM1aulPpMsy6S48g8gDsQiXiiivpLGwq9TjjKbhUdzzR4xOp/zlI+4t/dB4xOp/wA5SPuLf3RuPi16c+lWfex/DB4tenPpVn3sfwx1zQPDyeJ7+TDvGJ1P+cpH3Fv7oPGI1P8AnKR9xb+6Nx8WvTn0qz72P4YPFr059Ks+9j+GGaA5PE9/Jh3jEan/ADlI+4t/dB4xGp/zlI+4t/dG4+LXpz6VZ97H8MHi16c+lWfex/DDNAcnie/kw7xidT/nKR9xb+6DxidT/nKR9xb+6Nx8WvTn0qz72P4YPFr059Ks+9j+GGaA5PE9/Jh3jE6n/OUj7i390HjE6n/OUj7i390bj4tenPpVn3sfwweLXpz6VZ97H8MM0ByOJ7+TDvGI1P8AnKR9xb+6DxiNT/nKR9xb+6Nx8WvTn0qz72P4YPFr059Ks+9j+GGaBvJ4nv5MO8YnU/5ykfcW/ug8YnU/5ykfcW/ujcfFr059Ks+9j+GDxa9OfSrPvY/hhmgZyeJ7+TDvGI1P+cpH3EPuj1DobcVTuvS2kV6suA5PTXLcqYAgIu19wEwKcOyKRT/Fr059Ks+9p+GNLsi26baFsSlvUnluZSu/k+WPcfTMjXKoieUS90TNxex34fDxou8Rk5BBBHM9oH2FhhLw/PsLDCXgB6EEAQQBwegkfiT+mv2JA9BJ/Er9P+5IA7wQQQAdaRg+omp+o0nrE/YdmUijT7nJAbITIKhnlpHC6SuCPDjG6x5Y1FuiUszwsHrinpaZm2JaWBDalhRXF3SuxMIqonleeKgefiZ5Uta1LVS9aLyt28JO3tULUYpYTZCAzMrlEDK4Q+0YmKL17S6Pr6ltPhE6jVzTyQor9EYkHinXnAd500RIiCgqmNpD6UZTdFTreu992/L0a2Z2Qo1MdInJuYzhAMgUyIkTArtBNooq/dZPDY/4Htf+lvf2Qi8qtHHmT5cmn8jcbor1Otu2Zm4Ku/yMnKNco4qJlVzhEFE86lhE9sYbSNStaL8cfn7FtWmy1HbcUW3ZpeJY8ncRihL59o9Hz+d94Zk3Msaa0iUbIhafqI8rhV47WzVBX7f6sa7p/T5Sk2VRabT0AZZmSaQNqYRciiqXDvVcqvtidlZ0eaeJlukiJ0pql81SiTTt+UeUpM+zMqy20wq9MERFU+0SY48FEl6v4tNdr7OwbBeq0oLR1J10JeSBxMjyi8VUkynBBEl/h54vseeNTjTUbwi6HZGBmKTRAWYnwxkFJUQzQlTzjybf7JKUZHVl4snCFLc2XTS5Au+xqTcLezlJtgVeQeoXU6LgonqISiheEZqTclgTVvy9uy1PfKp8ujnO2iLiCtoO3BCnlrmK94MNQctu7br0unTIlkppyYlCLgpihIB/xHkyT+tEZ4ajhtVWy3GhJwwWaVATrVUJhUThFKPro5TxXyM3UdV3VLWmyBZqN52VS/go3UEzlyTv7t4OGgqvdkY1ytXe2Wks5e9D5N1Pgo5+VR5FVMoCkgkiL3dS8Y8/X9qHeepj8vpo5arNuTc+82rgT7pA4qJ0x7YjtTo56lIvJ6+Oz3Zb7Fr+DxVreYNXgkKE81yi8N5I2qkWPWWVg47GYc5O6dozm2dTtd7ht/8ASGj2hQp+mopJuaHpntXBIIK/u/lGhaK6rSmoKTNOmpIqXXpBMzMoqqqEKFtUxyiLwLgor2c9/XDDwSf8TMl/TH/7cUcRCR8NkGqcqNjMgSzQBwRVWSUy3Inn2iX0oel2jISnBRld2X65tRK5TNfaJYbDEgVMnmBcdcNoleRVR1eBIWPITuht4QWpVzWLVbep9tydNmTqvKgozYEq70JtBRFQhQe33xVr8/yxrV/obf8AZehp4YZTQ3bYxSLYuzYuOqyB9knENrai8U8r1xsUrQnN5JO+pP8A6Q+Et/oFb/8A37f/AMmNjttyqP2/T3a2w3L1M5VspxltUUG3lBFMRVFVMIW7HFfbGcWTXNb5u6ZGWuu0KFIUYyLnUxLvCrgIgEoqiI+XlbU7K/dq0TI74Metv8RcEIhcQdw/5NYZS8PfPDKXgB6EEAQQBwehMn8Sv0v7khT0Jk+wv0/7kgDtBHzdCN0AdI8+vSU545zc9zR/mnNVTluTXk/8DVO1jEb9uisyl8W7NX5O2SE6TVblGxNWXAUUcRQE+gXUSoJIqp9xY2JxxYp1b6lr6MefPDLlJydpVsjKSkxMkE08p8k2RYyIdeEjartuCn2tb03XasbgSUqgk6rYKRcSQUwiftEkcbJuamXfbzFdoxOlJTCmIE6G0siSiuU/qwWmoxIxxFksgdarKK/NOH6NLEAzzZBMyRGuB5YEVMKvrEiT9/qjH7N1luKwaKzad52ZUn5umt8gw6i8mRAPABVFHBIg8EMVXcid/WvpZ51toDddIRbBFIiUsIiJxVVis6d35QL9pcxUKE67ycs+rDrb4oLiKiIqFhFXgvcXqLzcKT0InD12nTK3p9qLcVZtS4LmuS0JqkyEoivyAJlTmG0DKgiKiES7h4FhBLfjyeOSaP6VT1/jWbvuGrVeizk3PuIiSycmZqvTMl3JnG4kx9GN51F1GtqwOYfpE7Mjz/lOR5FlTzs2bs4+mkVHxi9N/wDOap7kv3xsb6IicYWliS2Mzu+yqlo/qXbF0Uebq1alXHV52642rrmEwLgLtTvbLo/R9UWLwuZSbqFYsd+QlH5sBOYJVZaU0RFJhUVcJF3t7XWwq7W5KjSL9Q53OvCwzvlVQd5LhMrmLDqRqNblgcx/SJ2ZHn/KcjyLKnnZt3Zx9NIW8wyYeR09Cn+EtYT9zW+zc1CB0bgoico0rPbdaRdyiPfuHtD/AFk6y4fWbtmr48HqvvzcjMM1lqlvy85LqyQqTiNrgxFU7Jdaf1k7o1sC3AhD2SRFT98VG1dSLaua7ala1LdmyqVNR1ZgXGVEcNmjZbS+kSRl6HR4cYyu9zA9I9Trns6ym7XpunVUqk4DrhtuCLmFU1yiKCNqvD2xf9BNPrkl7rqeot9DydZqCEjMuWFJpDVFI1wqoPRwAj5IxoOpGolvWBLSkzXymts4RCyMu1vVVFEVc5VE8pO+KVIeEdpzMzKNPlVpRv5V6UyKf6hEX8o3V7I5qMINKUtiFvmUnXPC5tibCUfKWCUbQnUaVQTovdZYxDTwuRnhuay6hKU+ZnUkzdeMGgVeo2lwqoi7c7Y3egVmm12jy1WpE6zOSMyO9t1osoqcc+vKdSp3fuip3/q1aFk1sKNXnZ0Zs2RfRGpdTHYqkicc/slCLdlTw45Hb3M88Yurf9F1U97L/wBmNytmpHVrdptWdlilCnZVqYVg1VSaUxQtirhOrdjqjL/GM03/AM5qnuS/fGn0CqStboklWZIjKUnmQfZIhwWwhRUykZL5FYLt/FZIwRz3QvdEHoFelDSXh35Cw0l4AehBAEEAcHoTLdhfb/dHV6OTPYX2wAo4TAcJgBUePdZqbXap4Sdbatvf8KsAxNS3JEqObmpRs+hjy+jwj2BHnWW/y25r/sk/9PCOkDy8XG4pe58n9SmtQ/B8uWRnjZZuKSlm1mmezywC62vKiPr6lHyS9SjF88FoSHROj/tOzC/+eaRRfCT0ndc53fFpMOC+QEtVlGcpyoqnSdFE7/THyuvr3Zvngu/4k6J9OZ/2hyEqrQ54WfnVLsMvCou1bf04Olyjm2frZLKiiL0kZxl1f3jgP6/qjMdImKnpNrNIW3WXESUuGRYQy6hRwxyGPWLu9v8AfnvxHG6irmr+vD7FszMpzSgp/uV2Z6UuiNGmTVERULc51cOkO3uSHeuVj6oTNtpc10VujVIKMm4OZNK26ImYoqoqAPVwXri1oqOc3Kc3NLb+s9K1ijUerK38L0mRn+RzyfOpcHNucZ27kXr2pn2R5m11oVKlPCEtKnyNLp8pKTKSXKS7UuINlmaNC3CiY4jwXhG7aP3aN6afUyt/852chNj5ng4F/Htp+ysY7r3/AJSdkeyS/wBqOIhozvjpTw017G9ydqWvKTLczKW3RpZ9pUJt1qRbExVO8SQcxhHhvCXI2kXorOJ/HkY9HxhHhjUCpVK0qTWZFhx9qlvO85FsVVW23BH9YuO5NmF9sZD4i+Ij9i6N1luiy2P7CfZHm7we2yHwkL5Lo9BJ4V9qzjf4YulK8IXT923G52em5uWqAtIrlPGWcI96JxESRNmPNuJP3RVfBakqnVr5uq/X5JyUkakrqM7xXDhuPcoSCq9rbtwvtjUqTs5ympzhlOvhsNkVBtp/o7QmnhXz5UBVP7MQlyXno+WjTVHYkqfP3B8Etywk1TCBxqYRsUVzlSAeouK4Xpfvif8ADV/4q0D+nOf2Ic6haWS9xaV0Os2vJMyVxU+QYmGilWkbKa/Viqiqjhd/eJelw8rKVGqVnLFjN4kspNeCjb1aoGnb6VmWclOfzqzMuy5lDRtQAdyivEc7f/uYzLwmZuTpvhA2/UqoxzmRlpeTfmWUBDVxsJhxTHaWBLIiqbSWNa8H/Ucb3t1afVCRq4qaiBNNL0VeBOCPIi/wL0S824YzDwh6lK0nwjLUq06ZDKSbElMPEgqqoATLhEqInGMXxlYlchUW6w9QdJLxuqStum2A2xNzm/kzmKTKo2mxsjXKoSr2RXujb5ZhiWlm5aWYBhhsEBtptEERFEwiCicMRlfjBaafOU77m590aXR6hLVejyVVkSIpScl25hklFUVQMUIVVF/ZKJkejBce9j2CEwRB3OscJeO8cpYYAdhBCgggDm9HIOwvtgggD7CIIIATDL4GpHwstW+CpH4RJOM3yA8svR29vG7s8OuCCAHsNqVT5CnMrT6fJS0pKAqbWGGhbBN24i6KJjiqqsEEAcKPRaNSk5Sl0mQkDfROVWWlwaU8efaiQ9el2JuX5rNMtvsP5bdbcFCExUepUXugggBtR6XTKUyTFLp0nINOLyhhLMi0KltTjgURM8EhE7RaPOz4z85SZCYm5dV5GYdlwJxvb0h2kqZTC8YIIED+CCCBZBvWNZRzJvnaFvm6vSUyprKlnz525ibZbABFoAEG28CAimERETqgggcsMZVik0qqirVUpklPttZIBmWBdQVx1puRYdsttsorDLYNtNIggAphBRE6kgggdRnL0KiSVSWoydHp8vOuqnKTDcsAulvLpZJEzxhFYt+g1OY51U6JTZ58UFtHJmVB0kHcvDJIvDisEEDlQ1/Qyz/9FKF/4e1+GJZhlmVlklpZoGWGctNNtigiACPRFETuSCCAihxBBBA6iggZgggByEEEEAf/2Q==" alt="Picardie Nature" id="miniLogo" title="Accueil">
+  </div>
+
+  <!-- ===== ÉCOUTER : choix du groupe ===== -->
+  <section id="listenPick" class="hidden">
+    <p class="muted" style="margin:0 0 12px">Que veux-tu écouter ?</p>
+    <div class="bigpick" id="pickList"></div>
+  </section>
+
+  <!-- ===== ÉCOUTER ===== -->
+  <section id="listen" class="hidden">
+    <details class="card filters" id="lFilters" open>
+      <summary>Filtres <span class="cnt" id="lCount"></span></summary>
+      <div class="flabel">Groupe</div><div class="chips" id="lGroups"></div>
+      <div class="flabel">Milieu <a id="lMilAll">tous</a></div><div class="chips" id="lMil"></div>
+      <div class="flabel">Période de chant <a id="lMonAll">toute l'année</a></div><div class="chips" id="lMon"></div>
+      <div class="flabel">Statut régional <a id="lStAll">tous</a></div><div class="chips" id="lSt"></div>
+    </details>
+    <div class="spgrid" id="lList"></div>
+    <div class="sticky-cta"><button class="primary block" id="lQuiz">Quiz avec ces espèces</button></div>
+  </section>
+
+  <!-- ===== ESPÈCES DU MOMENT ===== -->
+  <section id="now" class="hidden">
+    <div class="card">
       <div class="monthnav">
-        <button class="ghost" id="mPrev" aria-label="Mois précédent">‹</button>
+        <button class="round" id="mPrev" aria-label="Mois précédent">‹</button>
         <span class="mname" id="mName"></span>
-        <button class="ghost" id="mNext" aria-label="Mois suivant">›</button>
-        <button class="chip" id="mLate" title="Ajoute les espèces dont seuls quelques individus précoces ou tardifs chantent ce mois-ci">+ précoces / tardifs</button>
-        <button class="primary" id="mStart">Quiz du mois</button>
+        <button class="round" id="mNext" aria-label="Mois suivant">›</button>
       </div>
-      <div class="nowlist" id="mList"></div>
+      <div class="msum muted" id="mSum"></div>
+      <div class="chips" style="justify-content:center;margin-top:10px"><button class="chip sm" id="mLate">+ précoces / tardifs</button></div>
+    </div>
+    <div id="mList"></div>
+    <div class="card">
+      <h2>Quiz du mois</h2>
+      <div class="row"><div class="chips" id="mCounts"></div><button class="primary" id="mStart">Lancer</button></div>
       <div class="err" id="mErr"></div>
     </div>
-    <div class="card">
-      <h2>Quiz pièges <span class="muted" style="font-weight:400">espèces souvent confondues · utilise le nombre de chants choisi plus bas</span></h2>
-      <div class="presets" id="presets"></div>
+  </section>
+
+  <!-- ===== QUIZ PAR ESPÈCES : choix du groupe ===== -->
+  <section id="qPick" class="hidden">
+    <p class="muted" style="margin:0 0 12px">Sur quel groupe veux-tu t'entraîner ?</p>
+    <div class="bigpick" id="qPickList"></div>
+  </section>
+
+  <!-- ===== QUIZ PAR ESPÈCES : liste ===== -->
+  <section id="qsetup" class="hidden">
+    <div class="selbar">
+      <div class="selcount"><strong id="selN">0</strong><span class="muted" id="selTxt"></span></div>
+      <div class="selbtns"><button class="pill" id="spAll">Tout</button><button class="pill" id="spNone">Aucune</button></div>
     </div>
-    <div class="card" style="background:transparent;border-style:dashed">
-      <div class="muted">… ou compose ta propre série :</div>
-    </div>
-    <div class="card">
-      <h2>Groupes</h2>
-      <div class="chips" id="groups"></div>
-    </div>
-    <div class="card">
-      <h2>Statut régional <span class="links"><a id="stAll">tout</a><a id="stNone">aucun</a></span></h2>
-      <div class="chips" id="statuts"></div>
-    </div>
-    <div class="card">
-      <h2><span>Espèces <span class="muted" id="spCount"></span></span><span class="links"><a id="spAll">tout cocher</a><a id="spNone">tout décocher</a></span></h2>
-      <div class="splist" id="species"></div>
-    </div>
-    <div class="card">
-      <h2>Nombre de chants</h2>
-      <div class="row">
-        <div class="chips" id="counts"></div>
-        <button class="primary" id="start">Commencer</button>
-      </div>
+    <p class="muted hint">Touche une espèce pour la sélectionner ou la retirer.</p>
+    <details class="card sec refine" id="qRefine">
+      <summary><span>Affiner : rareté, milieu</span><span class="sum" id="sRef"></span></summary>
+      <div class="flabel">Niveau de rareté <a id="qStAll">tous</a></div><div class="chips" id="qSt"></div>
+      <div class="flabel">Milieu <a id="qMilAll">tous</a></div><div class="chips" id="qMil"></div>
+    </details>
+    <div class="plist" id="species"></div>
+    <div class="sticky-cta">
+      <div class="seg" id="qCounts"></div>
+      <button class="primary block" id="start">Commencer</button>
       <div class="err" id="setupErr"></div>
     </div>
   </section>
 
-  <!-- QUIZ -->
+  <!-- ===== QUIZ PIÈGE ===== -->
+  <section id="traps" class="hidden">
+    <div class="card">
+      <div class="muted">Chaque série mélange des espèces qu'on confond facilement. Toutes les espèces de la série sont proposées comme réponses, et des repères d'écoute s'affichent après chaque chant.</div>
+      <div class="row" style="margin-top:12px"><span style="font-weight:600">Nombre de chants</span><div class="chips" id="tCounts"></div></div>
+    </div>
+    <div class="presets" id="presets"></div>
+  </section>
+
+  <!-- ===== QUIZ ===== -->
   <section id="quiz" class="hidden">
-    <div class="feedback bad hidden" id="homeConfirm" style="display:block;margin:0 0 12px">
-      Abandonner la série en cours et revenir à l'accueil ?
+    <div class="confirm hidden" id="homeConfirm">
+      Abandonner la série en cours ?
       <button class="ghost" id="hcYes" style="margin-left:8px;padding:4px 12px">Oui</button>
       <button class="ghost" id="hcNo" style="margin-left:4px;padding:4px 12px">Non</button>
     </div>
@@ -168,7 +361,7 @@
       <div class="player">
         <button class="play" id="qPlay" aria-label="Écouter"></button>
         <div class="bar"><i id="qBar"></i></div>
-        <div class="muted" id="qHint">Clique pour écouter le chant</div>
+        <div class="muted" id="qHint">Appuie pour écouter le chant</div>
       </div>
       <div class="answers" id="qAnswers"></div>
       <div class="feedback" id="qFeedback"></div>
@@ -179,13 +372,13 @@
     </div>
   </section>
 
-  <!-- RESULTATS -->
+  <!-- ===== RÉSULTAT ===== -->
   <section id="result" class="hidden">
-    <div class="card">
+    <div class="card" style="text-align:center">
       <div class="muted">Résultat</div>
       <div class="score" id="rScore"></div>
       <div id="rMsg" class="muted"></div>
-      <div id="rTip"></div>
+      <div id="rTip" style="text-align:left"></div>
     </div>
     <div class="card" id="rErrorsCard">
       <h2>À revoir</h2>
@@ -193,22 +386,12 @@
     </div>
     <div class="row">
       <button class="ghost" id="rBack">Changer les réglages</button>
-      <span>
+      <span style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="ghost" id="rRetryErr">Rejouer les erreurs</button>
         <button class="primary" id="rAgain">Nouvelle série</button>
       </span>
     </div>
   </section>
-
-  <!-- BIBLIOTHEQUE -->
-  <section id="library" class="hidden">
-    <div class="card">
-      <h2>Écouter les chants de référence <span class="muted" style="font-weight:400">filtrés selon tes réglages</span></h2>
-      <div id="libList"></div>
-    </div>
-  </section>
-
-  <p class="credit">Enregistrements : xeno-canto.org, sous licences Creative Commons indiquées pour chaque son (le plus souvent BY-NC-SA). Usage personnel et non commercial. Une connexion internet est nécessaire pour la lecture.</p>
 </div>
 
 <script>
@@ -217,15 +400,20 @@ const PHOTOS = {"Stethophyma grossum": "data:image/webp;base64,UklGRuASAABXRUJQV
 const PHOTO_CREDITS = {"Decticus verrucivorus": ["Decticus_verrucivorus_male_(3787588923).jpg", "Gilles San Martin", "CC BY-SA 2.0"], "Psophus stridulus": ["Psophus_stridulus_Male_(3787851187).jpg", "Gilles San Martin", "CC BY-SA 2.0"], "Acheta domesticus": ["Acheta_domesticus_male_9243.jpg", "G.-U. Tolkiehn", "CC BY 2.5"], "Gryllotalpa gryllotalpa": ["Gryllotalpa_gryllotalpa_MHNT.jpg", "Didier Descouens", "CC BY-SA 4.0"], "Pteronemobius heydenii": ["Pteronemobius_heydenii_194799269.jpg", "Daniel Linzbauer", "CC BY 4.0"], "Eumodicogryllus bordigalensis": ["Eumodicogryllus_bordigalensis_bordigalensis_(Grillon_bordelais)_%E2%99%80.jpg", "Simon Thevenin", "CC BY-SA 4.0"], "Euchorthippus declivus": ["Euchorthippus_declivus_male_(7973818676).jpg", "Gilles San Martin", "CC BY-SA 2.0"], "Oecanthus pellucens": ["Oecanthus_pellucens2.jpg", "auteur indiqué sur Wikimedia Commons", "CC BY-SA 2.5"], "Omocestus haemorrhoidalis": ["Omocestus_haemorrhoidalis_male_(7973912932).jpg", "Gilles San Martin", "CC BY-SA 2.0"], "Pseudochorthippus parallelus": ["Chorthippus_parallelus_male_(3787828545).jpg", "Gilles San Martin", "CC BY-SA 2.0"], "Gryllus campestris": ["Gryllus_campestris_male_(4725285630).jpg", "Gilles San Martin", "CC BY-SA 2.0"], "Ruspolia nitidula": ["Ruspolia_nitidula_male_(3788698376).jpg", "Gilles San Martin", "CC BY-SA 2.0"], "Chorthippus brunneus": ["Chorthippus_brunneus_male_(50735247792).jpg", "Gilles San Martin", "CC BY-SA 2.0"], "Chorthippus mollis": ["Chorthippus_mollis_male_(31759976391).jpg", "Gilles San Martin", "CC BY-SA 2.0"], "Roeseliana roeselii": ["Roeseliana_roeselii_male_(3787834239).jpg", "Gilles San Martin", "CC BY-SA 2.0"], "Nemobius sylvestris": ["Nemobius-sylvestris.jpg", "Jakob Jilg", "CC BY-SA 4.0"], "Mecostethus parapleurus": ["Mecostethus_parapleurus_male_(49220401536).jpg", "Gilles San Martin", "CC BY-SA 2.0"], "Chrysochraon dispar": ["Chrysochraon_dispar_male_(22285331536).jpg", "Gilles San Martin", "CC BY-SA 2.0"], "Euthystira brachyptera": ["Euthystira_brachyptera_male_(31838995896).jpg", "Gilles San Martin", "CC BY-SA 2.0"], "Pseudochorthippus montanus": ["Chorthippus_montanus_DSC_6387M.JPG", "Gilles San Martin", "CC BY-SA 3.0"], "Stenobothrus stigmaticus": ["Stenobothrus_stigmaticus_male_(14848067088).jpg", "Gilles San Martin", "CC BY-SA 2.0"], "Metrioptera brachyptera": ["Metrioptera_brachyptera_male_(5031416956).jpg", "Gilles San Martin", "CC BY-SA 2.0"], "Gomphocerippus rufus": ["Gomphocerippus_rufus_male.jpg", "Слободан Ивковић", "CC BY-SA 4.0"], "Omocestus rufipes": ["Omocestus_rufipes_-_Male_(33172401021).jpg", "Ben Sale", "CC BY 2.0"], "Ephippiger diurnus": ["Ephippiger_diurnus_male_(9563578573).jpg", "Gilles San Martin", "CC BY-SA 2.0"], "Platycleis albopunctata": ["Platycleis_albopunctata_male.jpg", "Gilles San Martin", "CC BY-SA 2.0"], "Myrmeleotettix maculatus": ["Myrmeleotettix_maculatus_male_(10914520176).jpg", "Gilles San Martin", "CC BY-SA 2.0"], "Tettigonia viridissima": ["Tettigonia_viridissima_male_(42938497121).jpg", "Bernard Dupont", "CC BY-SA 2.0"], "Bicolorana bicolor": ["Metrioptera_bicolor_male_(5031356154).jpg", "Gilles San Martin", "CC BY-SA 2.0"], "Chorthippus biguttulus": ["Chorthippus_biguttulus_male_(10914592694).jpg", "Gilles San Martin", "CC BY-SA 2.0"], "Chorthippus dorsatus": ["Chorthippus_dorsatus_male_(50735227312).jpg", "Gilles San Martin", "CC BY-SA 2.0"], "Stenobothrus lineatus": ["Stenobothrus_lineatus_male_(14848265130).jpg", "Gilles San Martin", "CC BY-SA 2.0"], "Chorthippus albomarginatus": ["Chorthippus_albomarginatus_male_(11000635735).jpg", "Gilles San Martin", "CC BY-SA 2.0"], "Pholidoptera griseoaptera": ["Pholidoptera_griseoaptera_(Dark_bush-cricket)_male,_Arnhem,_the_Netherlands.jpg", "B. Schoenmakers", "CC0"], "Omocestus viridulus": ["Omocestus_viridulus_(Common_Green_Grasshopper)_-_male_-_Flickr_-_S._Rae.jpg", "S. Rae", "CC BY 2.0"], "Stethophyma grossum": ["Stethophyma_grossum_male_(4838471211).jpg", "Gilles San Martin", "CC BY-SA 2.0"]};
 </script>
 <script>
-const DATA = [{"g": "Grillons", "fr": "Grillon champêtre", "sci": "Gryllus campestris", "st": "Assez commun", "recs": [{"id": "924807", "q": "A", "sec": 8, "rec": "Théo Trees", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/RWKBAGAXJS/XC924807-ZOOM0003_TrLR.mp3"}, {"id": "805376", "q": "A", "sec": 12, "rec": "Stephan Risch", "cc": "Germany", "type": "courtship song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/TFOGOENSTQ/XC805376-230524_1944-1239-Feldgrille.-D,-BB,-Garlitz.-Weg-zum-Beobachtungsturm.-Stephan-Risch-x.mp3"}, {"id": "786651", "q": "A", "sec": 3, "rec": "brickegickel", "cc": "Germany", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/MCFGTDXKHO/XC786651-210528_005RH.mp3"}]}, {"g": "Grillons", "fr": "Grillon d'Italie", "sci": "Oecanthus pellucens", "st": "Assez commun, en expansion", "recs": [{"id": "590790", "q": "A", "sec": 14, "rec": "Stephan Risch", "cc": "Germany", "type": "song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/TFOGOENSTQ/XC590790-200921_2700%202008%20Weinh%C3%A4hnchen.%20D%2C%20NW%2C%20K%C3%B6ln-Stammheim.%20Stephan%20Risch.mp3"}, {"id": "936930", "q": "A", "sec": 9, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC936930-Oecanthus-pellucens+Pipistrellus-kuhlii-0913_214346,Оргакин,AABBf.mp3"}, {"id": "932315", "q": "A", "sec": 106, "rec": "Martinez Nicolas", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/QLRBRTSLIK/XC932315-090624_224133_Valensole_Village_grillon-d-italie_song.mp3"}]}, {"g": "Grillons", "fr": "Grillon des bois", "sci": "Nemobius sylvestris", "st": "Commun", "recs": [{"id": "1162933", "q": "A", "sec": 10, "rec": "Christian Kerihuel", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/VWWRQKFKMD/XC1162933-grillon-des-bois-2aout26-15h30.mp3"}, {"id": "926500", "q": "A", "sec": 180, "rec": "Leo", "cc": "Germany", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/ZCOEQJVSMK/XC926500-240731_Waldgrille_Gesang_Wohnung_002_Tr1.mp3"}, {"id": "512957", "q": "A", "sec": 200, "rec": "Frank Holzapfel", "cc": "Germany", "type": "calling song, song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/NKZQLCJFUU/XC512957-191216%20Nemobius%20sylvestris%20Spontangesang%20FH%201351.mp3"}]}, {"g": "Grillons", "fr": "Grillon domestique", "sci": "Acheta domesticus", "st": "Anthropophile, rare", "recs": [{"id": "776825", "q": "A", "sec": 20, "rec": "Fraser Simpson", "cc": "United Kingdom", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/UEJKHWSCLJ/XC776825-housecricket118278cut.mp3"}, {"id": "936952", "q": "A", "sec": 10, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC936952-Acheta-domesticus-0913_184417-Элиста,храм,сверчок-1а+.mp3"}, {"id": "752814", "q": "A", "sec": 41, "rec": "Bodo Sonnenburg", "cc": "Germany", "type": "courtship song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/QAJPWEPSTL/XC752814-514824.mp3"}]}, {"g": "Grillons", "fr": "Courtilière commune", "sci": "Gryllotalpa gryllotalpa", "st": "Rare, sous-détectée", "recs": [{"id": "855177", "q": "A", "sec": 40, "rec": "Tristan Guillebot de Nerville", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/HLDLDQFJEA/XC855177-Gryllotalpa_gryllotalpa_chant_23h34_point_1_Bri%C3%A8re_2023_04_16_for_XC.mp3"}, {"id": "967542", "q": "B", "sec": 4, "rec": "Julien Barataud", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-sa/4.0/", "licName": "CC BY-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/XLUOUFRZIU/XC967542-G-gryllotalpa-d26_Chanteix-19_220510_1758_0179S1++.mp3"}, {"id": "905622", "q": "A", "sec": 17, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC905622-Gryllotalpa-gryllotalpa-240521_008%2C%D0%91%D0%BE%D1%82%D1%81%D0%B0%D0%B4-A.mp3"}]}, {"g": "Grillons", "fr": "Grillon des marais", "sci": "Pteronemobius heydenii", "st": "Très rare — à vérifier", "recs": [{"id": "1038596", "q": "A", "sec": 11, "rec": "Rob van Bemmelen", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/RDRHSLUBZP/XC1038596-250809_183401_Pteronemobius_heydenii.mp3"}, {"id": "730557", "q": "A", "sec": 33, "rec": "Stanislas Wroza", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC730557-Pteronemobius%20heydenii%20%2B.mp3"}, {"id": "968684", "q": "A", "sec": 89, "rec": "Julien Barataud", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-sa/4.0/", "licName": "CC BY-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/XLUOUFRZIU/XC968684-P-heydenii-d29_Brivezac-19_220824_1946_0465S1+++rythme-rapide.mp3"}]}, {"g": "Grillons", "fr": "Grillon bordelais", "sci": "Eumodicogryllus bordigalensis", "st": "En expansion — à vérifier", "recs": [{"id": "1004935", "q": "A", "sec": 12, "rec": "Fabrice Schmitt", "cc": "France", "type": "", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/FPAGKPAQYO/XC1004935-Eumodicogryllus-bordigalensis_Limans_Fr_èjun2025_FSchmitt.mp3"}, {"id": "936920", "q": "A", "sec": 10, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC936920-Eumodicogryllus-bordigalensis-0913_212720,Оргакин,пруд,1вва.mp3"}, {"id": "766946", "q": "A", "sec": 71, "rec": "Stanislas Wroza", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC766946-Modicogryllus-bordigalensis-++-(2).mp3"}]}, {"g": "Criquets", "fr": "Criquet des pâtures", "sci": "Pseudochorthippus parallelus", "st": "Très commun", "recs": [{"id": "781252", "q": "A", "sec": 3, "rec": "Baudewijn Odé", "cc": "Netherlands", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/PLNKGHYEDF/XC781252-CHOPAR_20190626_203844.mp3"}, {"id": "766766", "q": "A", "sec": 3, "rec": "Stanislas Wroza", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC766766-2021-08-11-Prapic-Pseudochorthippus-parallelus-+.mp3"}, {"id": "923618", "q": "A", "sec": 21, "rec": "Manuel Oudard", "cc": "France", "type": "", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/ISEVSYKZZW/XC923618-Criquet-des-patûres-CUSSEY-LES-FORGES-28-07-2024.mp3"}]}, {"g": "Criquets", "fr": "Criquet palustre", "sci": "Pseudochorthippus montanus", "st": "Très rare — EN (LR Picardie)", "recs": [{"id": "815497", "q": "A", "sec": 106, "rec": "Vincent Pourchaire", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/OIRPLEZESB/XC815497-Criquet-Palustre.mp3"}, {"id": "1064840", "q": "A", "sec": 21, "rec": "Noud van den Berg", "cc": "Netherlands", "type": "", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/HRTFWPKEON/XC1064840-Zompsprinkhaan-13-8-24.mp3"}]}, {"g": "Criquets", "fr": "Criquet mélodieux", "sci": "Chorthippus biguttulus", "st": "Commun", "recs": [{"id": "1165900", "q": "A", "sec": 13, "rec": "Frank Holzapfel", "cc": "Germany", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/NKZQLCJFUU/XC1165900-260811-Chorthippus-biguttulus-Spontangesang-FH-1405-28Grad-F3-ME66.mp3"}, {"id": "1095701", "q": "A", "sec": 13, "rec": "Julien Barataud", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-sa/4.0/", "licName": "CC BY-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/XLUOUFRZIU/XC1095701-C-biguttulus-d28_Chanteix-19_2025-08-26_16_12_16_M00002++.mp3"}, {"id": "1182111", "q": "A", "sec": 12, "rec": "CESARE_BRIZIO", "cc": "Italy", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/QZEBDKZGBI/XC1182111-Chorthippus-biguttulus-OK-HP250-Pascoli-sentieri-10-e-5-tra-Compaccio-e-Sciliar-20260927_103105_1CH384K16.mp3"}]}, {"g": "Criquets", "fr": "Criquet duettiste", "sci": "Chorthippus brunneus", "st": "Commun", "recs": [{"id": "823237", "q": "A", "sec": 12, "rec": "brickegickel", "cc": "Germany", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/MCFGTDXKHO/XC823237-20230818_121607XC.mp3"}, {"id": "872604", "q": "A", "sec": 8, "rec": "CESARE_BRIZIO", "cc": "Italy", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/QZEBDKZGBI/XC872604-Chorthippus-brunneus-CastelDAiano_05_07_07_2CH44K16.mp3"}, {"id": "828848", "q": "A", "sec": 4, "rec": "David Nayer", "cc": "Austria", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/PWTUKBVNNZ/XC828848-Heuschrecke_M%C3%B6do_110923.mp3"}]}, {"g": "Criquets", "fr": "Criquet des jachères", "sci": "Chorthippus mollis", "st": "Rare — à vérifier", "recs": [{"id": "923226", "q": "A", "sec": 10, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC923226-Chorthippus-mollis-0725_084221,бол-бут-первый-белополосый,ААА.mp3"}, {"id": "923227", "q": "A", "sec": 21, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC923227-Chorthippus-mollis-0725_141057,больш-банке-не-белополосый-АА.mp3"}, {"id": "473304", "q": "A", "sec": 16, "rec": "Cedric Mroczko", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/TJSRKPHQNP/XC473304-171015_0420.mp3"}]}, {"g": "Criquets", "fr": "Criquet marginé", "sci": "Chorthippus albomarginatus", "st": "Assez commun", "recs": [{"id": "865593", "q": "B", "sec": 19, "rec": "S. Ingrisch", "cc": "Germany", "type": "courtship song", "lic": "https://creativecommons.org/licenses/by-sa/4.0/", "licName": "CC BY-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/UXEPEQNFFP/XC865593-1746.mp3"}, {"id": "1064841", "q": "A", "sec": 9, "rec": "Noud van den Berg", "cc": "Netherlands", "type": "", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/HRTFWPKEON/XC1064841-Kustsprinkhaan-17-8-24.mp3"}, {"id": "446415", "q": "A", "sec": 45, "rec": "Baudewijn Odé", "cc": "Netherlands", "type": "song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/PLNKGHYEDF/XC446415-Chorthippus%20albomarginatus.mp3"}]}, {"g": "Criquets", "fr": "Criquet verte-échine", "sci": "Chorthippus dorsatus", "st": "Peu commun", "recs": [{"id": "753093", "q": "A", "sec": 6, "rec": "CESARE_BRIZIO", "cc": "Italy", "type": "calling song, courtship song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/QZEBDKZGBI/XC753093-Chorthippus-dorsatus-SanBenedetto_29_10_06_CANONE_2CH44K16.mp3"}, {"id": "1183706", "q": "A", "sec": 6, "rec": "Esperanza Poveda", "cc": "Spain", "type": "rivalry song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/PRVFBYIQYZ/XC1183706-chorthippus-dorsatus-1-praderita-de-los-saltamontes-27-08-2026-29-grados.mp3"}, {"id": "1033190", "q": "A", "sec": 12, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC1033190-Chorthippus-dorsatus-R05_0013-1,-Дома,-из-Пихтулино,мал-зел-с-зел-надкр,-Чисто-без-стекла,-ААА+.mp3"}]}, {"g": "Criquets", "fr": "Criquet des bromes", "sci": "Euchorthippus declivus", "st": "Commun", "recs": [{"id": "753794", "q": "A", "sec": 4, "rec": "CESARE_BRIZIO", "cc": "Italy", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/QZEBDKZGBI/XC753794-Euchorthippus-declivus-SanPietroInCasale_14_07_07_OK_2CH44K16.mp3"}, {"id": "1172590", "q": "B", "sec": 13, "rec": "Cedric Mroczko", "cc": "Italy", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/TJSRKPHQNP/XC1172590-CM-009.mp3"}, {"id": "828816", "q": "A", "sec": 111, "rec": "Stanislas Wroza", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC828816-Euchorthippus-declivus-+.mp3"}]}, {"g": "Criquets", "fr": "Gomphocère roux", "sci": "Gomphocerippus rufus", "st": "Commun", "recs": [{"id": "752301", "q": "A", "sec": 4, "rec": "Baudewijn Odé", "cc": "Netherlands", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-sa/4.0/", "licName": "CC BY-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/PLNKGHYEDF/XC752301-dat005-062.mp3"}, {"id": "1175269", "q": "A", "sec": 14, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "courtship song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC1175269-0831_144730-2-1-перед-самкой-танец-ААА.mp3"}, {"id": "752674", "q": "A", "sec": 232, "rec": "Vincent Pourchaire", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/OIRPLEZESB/XC752674-Gomphoc%C3%A8re-Roux.mp3"}]}, {"g": "Criquets", "fr": "Gomphocère tacheté", "sci": "Myrmeleotettix maculatus", "st": "Peu commun — NT", "recs": [{"id": "830587", "q": "A", "sec": 64, "rec": "Fraser Simpson", "cc": "United Kingdom", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/UEJKHWSCLJ/XC830587-mottledgrasshopper117975cut1.mp3"}, {"id": "756236", "q": "A", "sec": 79, "rec": "Jens Kirkeby", "cc": "Denmark", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/YKITMEIRRE/XC756236-jk220815-416-Myrmeleotettix-maculatus-Skagen.mp3"}, {"id": "926568", "q": "A", "sec": 39, "rec": "José Carlos Sires", "cc": "Spain", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/DXYUSANLSN/XC926568-Mmaculatus.mp3"}]}, {"g": "Criquets", "fr": "Criquet de la Palène", "sci": "Stenobothrus lineatus", "st": "Assez commun", "recs": [{"id": "1153607", "q": "A", "sec": 12, "rec": "CESARE_BRIZIO", "cc": "Italy", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/QZEBDKZGBI/XC1153607-Stenobothrus-lineatus-HP3600-Monteghello-Rovereto-20260704_174053_1CH384K16.mp3"}, {"id": "1018039", "q": "A", "sec": 14, "rec": "Cedric Mroczko", "cc": "Spain", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/TJSRKPHQNP/XC1018039-CM-019.mp3"}, {"id": "1033361", "q": "A", "sec": 9, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC1033361-Stenobothrus-lineatus-(Panzer,-1796)-R05_0069,-зелёный-с-Инсектария,-дома,ААA.mp3"}]}, {"g": "Criquets", "fr": "Sténobothre nain", "sci": "Stenobothrus stigmaticus", "st": "Très rare — dét. ZNIEFF", "recs": [{"id": "786536", "q": "A", "sec": 22, "rec": "Cedric Mroczko", "cc": "Spain", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/TJSRKPHQNP/XC786536-160816_20.mp3"}, {"id": "779803", "q": "B", "sec": 13, "rec": "eloisa matheu", "cc": "Spain", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/JKAHUTXILE/XC779803-Stenobrothus_stigmaticus_20170807_T03.mp3"}, {"id": "446573", "q": "A", "sec": 17, "rec": "Baudewijn Odé", "cc": "Netherlands", "type": "song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/PLNKGHYEDF/XC446573-Stenobothrus%20stigmaticus.mp3"}]}, {"g": "Criquets", "fr": "Criquet noir-ébène", "sci": "Omocestus rufipes", "st": "Assez commun", "recs": [{"id": "807486", "q": "A", "sec": 9, "rec": "brickegickel", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/MCFGTDXKHO/XC807486-woodland.mp3"}, {"id": "797902", "q": "A", "sec": 14, "rec": "Étienne Leroy", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/ZWAQHOJFLZ/XC797902-230430-Cricket-noir-ébène@jardin.mp3"}, {"id": "1186909", "q": "A", "sec": 7, "rec": "CESARE_BRIZIO", "cc": "Italy", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/QZEBDKZGBI/XC1186909-Omocestus-rufipes-HP300-San-Pietro-in-Casale-Via-Torricella-20261018_132050_1CH384K16.mp3"}]}, {"g": "Criquets", "fr": "Criquet rouge-queue", "sci": "Omocestus haemorrhoidalis", "st": "Exceptionnel", "recs": [{"id": "819988", "q": "A", "sec": 11, "rec": "Stanislas Wroza", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC819988-Omocestus-haemorrhoidalis-+.mp3"}, {"id": "1033341", "q": "A", "sec": 10, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC1033341-Omocestus-haemorrhoidalis-R05_0006,Елмахва,р.-Быбыть,-луга,1.mp3"}, {"id": "819989", "q": "A", "sec": 29, "rec": "Stanislas Wroza", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC819989-Omocestus-haemorrhoidalis-++.mp3"}]}, {"g": "Criquets", "fr": "Criquet verdelet", "sci": "Omocestus viridulus", "st": "Disparu (Picardie) — à vérifier NPDC", "recs": [{"id": "1039476", "q": "A", "sec": 11, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC1039476-Omocestus-viridulus-150717_011,-Карамышево-1AAAA-4++.mp3"}, {"id": "766765", "q": "A", "sec": 18, "rec": "Stanislas Wroza", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC766765-2021-08-11-Prapic-Omocestus-viridulus-++-photo-3C.mp3"}, {"id": "757980", "q": "A", "sec": 58, "rec": "Simon Elliott", "cc": "United Kingdom", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/FFFADKCCII/XC757980-CGH.I23D05.1.mp3"}]}, {"g": "Criquets", "fr": "Criquet des clairières", "sci": "Chrysochraon dispar", "st": "Assez commun", "recs": [{"id": "926650", "q": "A", "sec": 9, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC926650-Chrysochraon-dispar-0808_144731,БЗб--1f.mp3"}, {"id": "819920", "q": "A", "sec": 27, "rec": "Stanislas Wroza", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC819920-Chrysochraon-dispar-++.mp3"}, {"id": "812571", "q": "A", "sec": 44, "rec": "Vincent Pourchaire", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/OIRPLEZESB/XC812571-Criquet-des-clairi%C3%A8res-Chrysochraon-dispar-dispar.mp3"}]}, {"g": "Criquets", "fr": "Criquet des genévriers", "sci": "Euthystira brachyptera", "st": "Disparu (Picardie)", "recs": [{"id": "920628", "q": "A", "sec": 136, "rec": "Leo", "cc": "Germany", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/ZCOEQJVSMK/XC920628-240708_kleine-Goldschrecke_Gesang_Cospoth_001_Tr1.mp3"}, {"id": "1168827", "q": "A", "sec": 25, "rec": "Milan van Hirtum", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/FZQTLNTEJW/XC1168827-260716_0051_Euthystira_brachyptera_Urbul.mp3"}, {"id": "967184", "q": "A", "sec": 30, "rec": "Julien Barataud", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-sa/4.0/", "licName": "CC BY-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/XLUOUFRZIU/XC967184-E-brachyptera-d22_Cipieres-06_2020-07-07_M00131+++.mp3"}]}, {"g": "Criquets", "fr": "Criquet ensanglanté", "sci": "Stethophyma grossum", "st": "Assez commun en zones humides — NT", "recs": [{"id": "824158", "q": "A", "sec": 3, "rec": "Frank Holzapfel", "cc": "Germany", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/NKZQLCJFUU/XC824158-230817-Stethophyma-grossum-Spontangesang-FH-1223-F3-ME66-Vol-+20-dB-HPF-400-Hz-12-dB-16bit.mp3"}, {"id": "930364", "q": "A", "sec": 10, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC930364-Stethophyma-grossum-0828_073439,дома,из-Заволжья-ААА.mp3"}, {"id": "829454", "q": "A", "sec": 48, "rec": "Stanislas Wroza", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC829454-Stetophyma-grossum-+++.mp3"}]}, {"g": "Criquets", "fr": "Criquet des roseaux", "sci": "Mecostethus parapleurus", "st": "Rare — à vérifier", "recs": []}, {"g": "Criquets", "fr": "Criquet bourdonneur", "sci": "Psophus stridulus", "st": "Disparu (Picardie)", "recs": [{"id": "823560", "q": "B", "sec": 3, "rec": "Cedric Mroczko", "cc": "France", "type": "wing rattle", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/TJSRKPHQNP/XC823560-230814_021.mp3"}, {"id": "1175370", "q": "A", "sec": 187, "rec": "Ulf Elman", "cc": "Sweden", "type": "flight song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LKSFUYYSUK/XC1175370-260901_0880-1_2-Trumgräshoppa-slåttergräshoppa.mp3"}, {"id": "934421", "q": "B", "sec": 3, "rec": "Cedric Mroczko", "cc": "Spain", "type": "crepitation", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/TJSRKPHQNP/XC934421-CM-025.mp3"}]}, {"g": "Sauterelles", "fr": "Grande Sauterelle verte", "sci": "Tettigonia viridissima", "st": "Très commune", "recs": [{"id": "1157133", "q": "A", "sec": 5, "rec": "Maxence Fouillade", "cc": "France", "type": "calling song, courtship song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/DERUHSPRBJ/XC1157133-20260714_214546_Tettigonia-viridissima.mp3"}, {"id": "1060772", "q": "A", "sec": 7, "rec": "Lionel Triboulin", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/publicdomain/zero/1.0/", "licName": "CC ZERO 1.0", "src": "https://xeno-canto.org/sounds/uploaded/RZQTFFPKYG/XC1060772-XC_Tettigonia-viridissima_Montcenis_02072025_1.mp3"}, {"id": "906121", "q": "A", "sec": 7, "rec": "Tomás Gris", "cc": "Spain", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/YJOTAUAXID/XC906121-Viridissima-2.1.mp3"}]}, {"g": "Sauterelles", "fr": "Decticelle cendrée", "sci": "Pholidoptera griseoaptera", "st": "Très commune", "recs": [{"id": "947430", "q": "A", "sec": 7, "rec": "Yohan Le Goff", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/XYPPYLGGAC/XC947430-pholidoptera-grisoaptera.mp3"}, {"id": "923604", "q": "A", "sec": 9, "rec": "brickegickel", "cc": "Italy", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/MCFGTDXKHO/XC923604-240726_006XC.mp3"}, {"id": "929352", "q": "A", "sec": 9, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC929352-Pholidoptera-griseoaptera-0823_004445,-Юбал,пасека,-АААВ2а.mp3"}]}, {"g": "Sauterelles", "fr": "Decticelle bariolée", "sci": "Roeseliana roeselii", "st": "Très commune", "recs": [{"id": "924801", "q": "A", "sec": 9, "rec": "Théo Trees", "cc": "France", "type": "courtship song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/RWKBAGAXJS/XC924801-ZOOM0003_TrLR.mp3"}, {"id": "826562", "q": "A", "sec": 10, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC826562-Roeseliana-roeselii-0830_113321,1AABBf.mp3"}, {"id": "752371", "q": "A", "sec": 11, "rec": "Baudewijn Odé", "cc": "Netherlands", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-sa/4.0/", "licName": "CC BY-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/PLNKGHYEDF/XC752371-dat006-014.mp3"}]}, {"g": "Sauterelles", "fr": "Decticelle bicolore", "sci": "Bicolorana bicolor", "st": "Peu commune", "recs": [{"id": "804523", "q": "A", "sec": 12, "rec": "Gautier Laurent", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/HIHTLXWFNR/XC804523-Decticelle-bicolore-chant.mp3"}, {"id": "907696", "q": "A", "sec": 9, "rec": "Dragan Chobanov", "cc": "Ukraine", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-sa/4.0/", "licName": "CC BY-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/EFMQJQEJPS/XC907696-2010P141.mp3"}, {"id": "1178785", "q": "A", "sec": 11, "rec": "Victor Aleksanov", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by/4.0/", "licName": "CC BY 4.0", "src": "https://xeno-canto.org/sounds/uploaded/PPKZNOWHBW/XC1178785-6-%D1%81%D0%B5%D0%BD%D1%82.%2C-13.00%E2%80%8B-%D0%B1%D0%B8%D0%BA%D0%BE%D0%BB%D0%BE%D1%80-.mp3"}]}, {"g": "Sauterelles", "fr": "Decticelle des bruyères", "sci": "Metrioptera brachyptera", "st": "Rare", "recs": [{"id": "766960", "q": "A", "sec": 38, "rec": "Stanislas Wroza", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC766960-Metrioptera-brachyptera-temps-réel.mp3"}, {"id": "828847", "q": "A", "sec": 49, "rec": "Leo", "cc": "Germany", "type": "", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/ZCOEQJVSMK/XC828847-230911_kurzflügelige_Beißschrecke_004_Tr1.mp3"}, {"id": "875009", "q": "B", "sec": 36, "rec": "K.-G. Heller", "cc": "Mongolia", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-sa/4.0/", "licName": "CC BY-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/KWCPMUXLJO/XC875009-mebr9702.mp3"}]}, {"g": "Sauterelles", "fr": "Decticelle chagrinée", "sci": "Platycleis albopunctata", "st": "Peu commune — NT", "recs": [{"id": "819956", "q": "A", "sec": 13, "rec": "Stanislas Wroza", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC819956-Platycleis-albopunctata-+-3.mp3"}, {"id": "1043493", "q": "A", "sec": 14, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC1043493-Platycleis-albopunctata-OR-240629_001.Ильина-гора,01-часа-AABB-6.mp3"}, {"id": "766962", "q": "A", "sec": 122, "rec": "Stanislas Wroza", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC766962-Platycleis-albopunctata-long-+---temps-réel.mp3"}]}, {"g": "Sauterelles", "fr": "Dectique verrucivore", "sci": "Decticus verrucivorus", "st": "Très rare — EN", "recs": [{"id": "818373", "q": "A", "sec": 5, "rec": "Cyrille Frey", "cc": "France", "type": "courtship song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/CRLWPIQUDQ/XC818373-Verrucivores_ChambostAllieres.mp3"}, {"id": "766762", "q": "A", "sec": 12, "rec": "Stanislas Wroza", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC766762-2021-08-11-Prapic-Decticus-verrucivorus-chant-accelere-+.mp3"}, {"id": "823180", "q": "A", "sec": 9, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC823180-Decticus-verrucivorus-0816_132035,1A-2-type-fo.mp3"}]}, {"g": "Sauterelles", "fr": "Conocéphale gracieux", "sci": "Ruspolia nitidula", "st": "En expansion", "recs": [{"id": "766989", "q": "A", "sec": 60, "rec": "Stanislas Wroza", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC766989-Ruspolia-nitidula-+-temps-réel.mp3"}, {"id": "872619", "q": "A", "sec": 6, "rec": "CESARE_BRIZIO", "cc": "Italy", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/QZEBDKZGBI/XC872619-Ruspolia-nitidula-Panfilia-2022_07_19-2224_2CH96K16..mp3"}, {"id": "969330", "q": "A", "sec": 6, "rec": "Julien Barataud", "cc": "Italy", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-sa/4.0/", "licName": "CC BY-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/XLUOUFRZIU/XC969330-R-nitidula-d29_Magnano-IT_2021-07-30_16_53_33_M00016+++.mp3"}]}, {"g": "Sauterelles", "fr": "Éphippigère des vignes", "sci": "Ephippiger diurnus", "st": "Très rare — à vérifier", "recs": [{"id": "766764", "q": "A", "sec": 11, "rec": "Stanislas Wroza", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC766764-2021-08-11-Prapic-Ephippiger-diurnus-nuit-+.mp3"}, {"id": "754795", "q": "A", "sec": 9, "rec": "Baudewijn Odé", "cc": "Netherlands", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/PLNKGHYEDF/XC754795-EPHVIT_20180914_134037.mp3"}, {"id": "766945", "q": "A", "sec": 89, "rec": "Stanislas Wroza", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC766945-Ephippiger-diurnus-++.mp3"}]}];
+const DATA = [{"g": "Grillons", "fr": "Grillon champêtre", "sci": "Gryllus campestris", "st": "Assez commun", "recs": [{"id": "924807", "q": "A", "sec": 8, "rec": "Théo Trees", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/RWKBAGAXJS/XC924807-ZOOM0003_TrLR.mp3"}, {"id": "805376", "q": "A", "sec": 12, "rec": "Stephan Risch", "cc": "Germany", "type": "courtship song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/TFOGOENSTQ/XC805376-230524_1944-1239-Feldgrille.-D,-BB,-Garlitz.-Weg-zum-Beobachtungsturm.-Stephan-Risch-x.mp3"}, {"id": "786651", "q": "A", "sec": 3, "rec": "brickegickel", "cc": "Germany", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/MCFGTDXKHO/XC786651-210528_005RH.mp3"}]}, {"g": "Grillons", "fr": "Grillon d'Italie", "sci": "Oecanthus pellucens", "st": "Assez commun, en expansion", "recs": [{"id": "590790", "q": "A", "sec": 14, "rec": "Stephan Risch", "cc": "Germany", "type": "song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/TFOGOENSTQ/XC590790-200921_2700%202008%20Weinh%C3%A4hnchen.%20D%2C%20NW%2C%20K%C3%B6ln-Stammheim.%20Stephan%20Risch.mp3"}, {"id": "936930", "q": "A", "sec": 9, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC936930-Oecanthus-pellucens+Pipistrellus-kuhlii-0913_214346,Оргакин,AABBf.mp3"}, {"id": "932315", "q": "A", "sec": 106, "rec": "Martinez Nicolas", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/QLRBRTSLIK/XC932315-090624_224133_Valensole_Village_grillon-d-italie_song.mp3"}]}, {"g": "Grillons", "fr": "Grillon des bois", "sci": "Nemobius sylvestris", "st": "Commun", "recs": [{"id": "1162933", "q": "A", "sec": 10, "rec": "Christian Kerihuel", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/VWWRQKFKMD/XC1162933-grillon-des-bois-2aout26-15h30.mp3"}, {"id": "926500", "q": "A", "sec": 180, "rec": "Leo", "cc": "Germany", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/ZCOEQJVSMK/XC926500-240731_Waldgrille_Gesang_Wohnung_002_Tr1.mp3"}, {"id": "512957", "q": "A", "sec": 200, "rec": "Frank Holzapfel", "cc": "Germany", "type": "calling song, song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/NKZQLCJFUU/XC512957-191216%20Nemobius%20sylvestris%20Spontangesang%20FH%201351.mp3"}]}, {"g": "Grillons", "fr": "Grillon domestique", "sci": "Acheta domesticus", "st": "Anthropophile, rare", "recs": [{"id": "776825", "q": "A", "sec": 20, "rec": "Fraser Simpson", "cc": "United Kingdom", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/UEJKHWSCLJ/XC776825-housecricket118278cut.mp3"}, {"id": "936952", "q": "A", "sec": 10, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC936952-Acheta-domesticus-0913_184417-Элиста,храм,сверчок-1а+.mp3"}, {"id": "752814", "q": "A", "sec": 41, "rec": "Bodo Sonnenburg", "cc": "Germany", "type": "courtship song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/QAJPWEPSTL/XC752814-514824.mp3"}]}, {"g": "Grillons", "fr": "Courtilière commune", "sci": "Gryllotalpa gryllotalpa", "st": "Rare, sous-détectée", "recs": [{"id": "855177", "q": "A", "sec": 40, "rec": "Tristan Guillebot de Nerville", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/HLDLDQFJEA/XC855177-Gryllotalpa_gryllotalpa_chant_23h34_point_1_Bri%C3%A8re_2023_04_16_for_XC.mp3"}, {"id": "967542", "q": "B", "sec": 4, "rec": "Julien Barataud", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-sa/4.0/", "licName": "CC BY-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/XLUOUFRZIU/XC967542-G-gryllotalpa-d26_Chanteix-19_220510_1758_0179S1++.mp3"}, {"id": "905622", "q": "A", "sec": 17, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC905622-Gryllotalpa-gryllotalpa-240521_008%2C%D0%91%D0%BE%D1%82%D1%81%D0%B0%D0%B4-A.mp3"}]}, {"g": "Grillons", "fr": "Grillon des marais", "sci": "Pteronemobius heydenii", "st": "Très rare — à vérifier", "recs": [{"id": "1038596", "q": "A", "sec": 11, "rec": "Rob van Bemmelen", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/RDRHSLUBZP/XC1038596-250809_183401_Pteronemobius_heydenii.mp3"}, {"id": "730557", "q": "A", "sec": 33, "rec": "Stanislas Wroza", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC730557-Pteronemobius%20heydenii%20%2B.mp3"}, {"id": "968684", "q": "A", "sec": 89, "rec": "Julien Barataud", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-sa/4.0/", "licName": "CC BY-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/XLUOUFRZIU/XC968684-P-heydenii-d29_Brivezac-19_220824_1946_0465S1+++rythme-rapide.mp3"}]}, {"g": "Grillons", "fr": "Grillon bordelais", "sci": "Eumodicogryllus bordigalensis", "st": "En expansion — à vérifier", "recs": [{"id": "1004935", "q": "A", "sec": 12, "rec": "Fabrice Schmitt", "cc": "France", "type": "", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/FPAGKPAQYO/XC1004935-Eumodicogryllus-bordigalensis_Limans_Fr_èjun2025_FSchmitt.mp3"}, {"id": "936920", "q": "A", "sec": 10, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC936920-Eumodicogryllus-bordigalensis-0913_212720,Оргакин,пруд,1вва.mp3"}, {"id": "766946", "q": "A", "sec": 71, "rec": "Stanislas Wroza", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC766946-Modicogryllus-bordigalensis-++-(2).mp3"}]}, {"g": "Criquets", "fr": "Criquet des pâtures", "sci": "Pseudochorthippus parallelus", "st": "Très commun", "recs": [{"id": "781252", "q": "A", "sec": 3, "rec": "Baudewijn Odé", "cc": "Netherlands", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/PLNKGHYEDF/XC781252-CHOPAR_20190626_203844.mp3"}, {"id": "766766", "q": "A", "sec": 3, "rec": "Stanislas Wroza", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC766766-2021-08-11-Prapic-Pseudochorthippus-parallelus-+.mp3"}, {"id": "923618", "q": "A", "sec": 21, "rec": "Manuel Oudard", "cc": "France", "type": "", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/ISEVSYKZZW/XC923618-Criquet-des-patûres-CUSSEY-LES-FORGES-28-07-2024.mp3"}]}, {"g": "Criquets", "fr": "Criquet palustre", "sci": "Pseudochorthippus montanus", "st": "Très rare — EN (LR Picardie)", "recs": [{"id": "815497", "q": "A", "sec": 106, "rec": "Vincent Pourchaire", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/OIRPLEZESB/XC815497-Criquet-Palustre.mp3"}, {"id": "1064840", "q": "A", "sec": 21, "rec": "Noud van den Berg", "cc": "Netherlands", "type": "", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/HRTFWPKEON/XC1064840-Zompsprinkhaan-13-8-24.mp3"}]}, {"g": "Criquets", "fr": "Criquet mélodieux", "sci": "Chorthippus biguttulus", "st": "Commun", "recs": [{"id": "1165900", "q": "A", "sec": 13, "rec": "Frank Holzapfel", "cc": "Germany", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/NKZQLCJFUU/XC1165900-260811-Chorthippus-biguttulus-Spontangesang-FH-1405-28Grad-F3-ME66.mp3"}, {"id": "1095701", "q": "A", "sec": 13, "rec": "Julien Barataud", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-sa/4.0/", "licName": "CC BY-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/XLUOUFRZIU/XC1095701-C-biguttulus-d28_Chanteix-19_2025-08-26_16_12_16_M00002++.mp3"}, {"id": "1182111", "q": "A", "sec": 12, "rec": "CESARE_BRIZIO", "cc": "Italy", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/QZEBDKZGBI/XC1182111-Chorthippus-biguttulus-OK-HP250-Pascoli-sentieri-10-e-5-tra-Compaccio-e-Sciliar-20260927_103105_1CH384K16.mp3"}]}, {"g": "Criquets", "fr": "Criquet duettiste", "sci": "Chorthippus brunneus", "st": "Commun", "recs": [{"id": "823237", "q": "A", "sec": 12, "rec": "brickegickel", "cc": "Germany", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/MCFGTDXKHO/XC823237-20230818_121607XC.mp3"}, {"id": "872604", "q": "A", "sec": 8, "rec": "CESARE_BRIZIO", "cc": "Italy", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/QZEBDKZGBI/XC872604-Chorthippus-brunneus-CastelDAiano_05_07_07_2CH44K16.mp3"}, {"id": "828848", "q": "A", "sec": 4, "rec": "David Nayer", "cc": "Austria", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/PWTUKBVNNZ/XC828848-Heuschrecke_M%C3%B6do_110923.mp3"}]}, {"g": "Criquets", "fr": "Criquet des jachères", "sci": "Chorthippus mollis", "st": "Rare — à vérifier", "recs": [{"id": "923226", "q": "A", "sec": 10, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC923226-Chorthippus-mollis-0725_084221,бол-бут-первый-белополосый,ААА.mp3"}, {"id": "923227", "q": "A", "sec": 21, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC923227-Chorthippus-mollis-0725_141057,больш-банке-не-белополосый-АА.mp3"}, {"id": "473304", "q": "A", "sec": 16, "rec": "Cedric Mroczko", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/TJSRKPHQNP/XC473304-171015_0420.mp3"}]}, {"g": "Criquets", "fr": "Criquet marginé", "sci": "Chorthippus albomarginatus", "st": "Assez commun", "recs": [{"id": "865593", "q": "B", "sec": 19, "rec": "S. Ingrisch", "cc": "Germany", "type": "courtship song", "lic": "https://creativecommons.org/licenses/by-sa/4.0/", "licName": "CC BY-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/UXEPEQNFFP/XC865593-1746.mp3"}, {"id": "1064841", "q": "A", "sec": 9, "rec": "Noud van den Berg", "cc": "Netherlands", "type": "", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/HRTFWPKEON/XC1064841-Kustsprinkhaan-17-8-24.mp3"}, {"id": "446415", "q": "A", "sec": 45, "rec": "Baudewijn Odé", "cc": "Netherlands", "type": "song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/PLNKGHYEDF/XC446415-Chorthippus%20albomarginatus.mp3"}]}, {"g": "Criquets", "fr": "Criquet verte-échine", "sci": "Chorthippus dorsatus", "st": "Peu commun", "recs": [{"id": "753093", "q": "A", "sec": 6, "rec": "CESARE_BRIZIO", "cc": "Italy", "type": "calling song, courtship song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/QZEBDKZGBI/XC753093-Chorthippus-dorsatus-SanBenedetto_29_10_06_CANONE_2CH44K16.mp3"}, {"id": "1183706", "q": "A", "sec": 6, "rec": "Esperanza Poveda", "cc": "Spain", "type": "rivalry song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/PRVFBYIQYZ/XC1183706-chorthippus-dorsatus-1-praderita-de-los-saltamontes-27-08-2026-29-grados.mp3"}, {"id": "1033190", "q": "A", "sec": 12, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC1033190-Chorthippus-dorsatus-R05_0013-1,-Дома,-из-Пихтулино,мал-зел-с-зел-надкр,-Чисто-без-стекла,-ААА+.mp3"}]}, {"g": "Criquets", "fr": "Criquet des bromes", "sci": "Euchorthippus declivus", "st": "Commun", "recs": [{"id": "753794", "q": "A", "sec": 4, "rec": "CESARE_BRIZIO", "cc": "Italy", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/QZEBDKZGBI/XC753794-Euchorthippus-declivus-SanPietroInCasale_14_07_07_OK_2CH44K16.mp3"}, {"id": "1172590", "q": "B", "sec": 13, "rec": "Cedric Mroczko", "cc": "Italy", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/TJSRKPHQNP/XC1172590-CM-009.mp3"}, {"id": "828816", "q": "A", "sec": 111, "rec": "Stanislas Wroza", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC828816-Euchorthippus-declivus-+.mp3"}]}, {"g": "Criquets", "fr": "Gomphocère roux", "sci": "Gomphocerippus rufus", "st": "Commun", "recs": [{"id": "752301", "q": "A", "sec": 4, "rec": "Baudewijn Odé", "cc": "Netherlands", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-sa/4.0/", "licName": "CC BY-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/PLNKGHYEDF/XC752301-dat005-062.mp3"}, {"id": "1175269", "q": "A", "sec": 14, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "courtship song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC1175269-0831_144730-2-1-перед-самкой-танец-ААА.mp3"}, {"id": "752674", "q": "A", "sec": 232, "rec": "Vincent Pourchaire", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/OIRPLEZESB/XC752674-Gomphoc%C3%A8re-Roux.mp3"}]}, {"g": "Criquets", "fr": "Gomphocère tacheté", "sci": "Myrmeleotettix maculatus", "st": "Peu commun — NT", "recs": [{"id": "830587", "q": "A", "sec": 64, "rec": "Fraser Simpson", "cc": "United Kingdom", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/UEJKHWSCLJ/XC830587-mottledgrasshopper117975cut1.mp3"}, {"id": "756236", "q": "A", "sec": 79, "rec": "Jens Kirkeby", "cc": "Denmark", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/YKITMEIRRE/XC756236-jk220815-416-Myrmeleotettix-maculatus-Skagen.mp3"}, {"id": "926568", "q": "A", "sec": 39, "rec": "José Carlos Sires", "cc": "Spain", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/DXYUSANLSN/XC926568-Mmaculatus.mp3"}]}, {"g": "Criquets", "fr": "Criquet de la Palène", "sci": "Stenobothrus lineatus", "st": "Assez commun", "recs": [{"id": "1153607", "q": "A", "sec": 12, "rec": "CESARE_BRIZIO", "cc": "Italy", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/QZEBDKZGBI/XC1153607-Stenobothrus-lineatus-HP3600-Monteghello-Rovereto-20260704_174053_1CH384K16.mp3"}, {"id": "1018039", "q": "A", "sec": 14, "rec": "Cedric Mroczko", "cc": "Spain", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/TJSRKPHQNP/XC1018039-CM-019.mp3"}, {"id": "1033361", "q": "A", "sec": 9, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC1033361-Stenobothrus-lineatus-(Panzer,-1796)-R05_0069,-зелёный-с-Инсектария,-дома,ААA.mp3"}]}, {"g": "Criquets", "fr": "Sténobothre nain", "sci": "Stenobothrus stigmaticus", "st": "Très rare — dét. ZNIEFF", "recs": [{"id": "786536", "q": "A", "sec": 22, "rec": "Cedric Mroczko", "cc": "Spain", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/TJSRKPHQNP/XC786536-160816_20.mp3"}, {"id": "779803", "q": "B", "sec": 13, "rec": "eloisa matheu", "cc": "Spain", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/JKAHUTXILE/XC779803-Stenobrothus_stigmaticus_20170807_T03.mp3"}, {"id": "446573", "q": "A", "sec": 17, "rec": "Baudewijn Odé", "cc": "Netherlands", "type": "song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/PLNKGHYEDF/XC446573-Stenobothrus%20stigmaticus.mp3"}]}, {"g": "Criquets", "fr": "Criquet noir-ébène", "sci": "Omocestus rufipes", "st": "Assez commun", "recs": [{"id": "807486", "q": "A", "sec": 9, "rec": "brickegickel", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/MCFGTDXKHO/XC807486-woodland.mp3"}, {"id": "797902", "q": "A", "sec": 14, "rec": "Étienne Leroy", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/ZWAQHOJFLZ/XC797902-230430-Cricket-noir-e%CC%81be%CC%80ne%40jardin.mp3"}, {"id": "1186909", "q": "A", "sec": 7, "rec": "CESARE_BRIZIO", "cc": "Italy", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/QZEBDKZGBI/XC1186909-Omocestus-rufipes-HP300-San-Pietro-in-Casale-Via-Torricella-20261018_132050_1CH384K16.mp3"}]}, {"g": "Criquets", "fr": "Criquet rouge-queue", "sci": "Omocestus haemorrhoidalis", "st": "Exceptionnel", "recs": [{"id": "819988", "q": "A", "sec": 11, "rec": "Stanislas Wroza", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC819988-Omocestus-haemorrhoidalis-+.mp3"}, {"id": "1033341", "q": "A", "sec": 10, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC1033341-Omocestus-haemorrhoidalis-R05_0006,Елмахва,р.-Быбыть,-луга,1.mp3"}, {"id": "819989", "q": "A", "sec": 29, "rec": "Stanislas Wroza", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC819989-Omocestus-haemorrhoidalis-++.mp3"}]}, {"g": "Criquets", "fr": "Criquet verdelet", "sci": "Omocestus viridulus", "st": "Disparu (Picardie) — à vérifier NPDC", "recs": [{"id": "1039476", "q": "A", "sec": 11, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC1039476-Omocestus-viridulus-150717_011,-Карамышево-1AAAA-4++.mp3"}, {"id": "766765", "q": "A", "sec": 18, "rec": "Stanislas Wroza", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC766765-2021-08-11-Prapic-Omocestus-viridulus-++-photo-3C.mp3"}, {"id": "757980", "q": "A", "sec": 58, "rec": "Simon Elliott", "cc": "United Kingdom", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/FFFADKCCII/XC757980-CGH.I23D05.1.mp3"}]}, {"g": "Criquets", "fr": "Criquet des clairières", "sci": "Chrysochraon dispar", "st": "Assez commun", "recs": [{"id": "926650", "q": "A", "sec": 9, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC926650-Chrysochraon-dispar-0808_144731,БЗб--1f.mp3"}, {"id": "819920", "q": "A", "sec": 27, "rec": "Stanislas Wroza", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC819920-Chrysochraon-dispar-++.mp3"}, {"id": "812571", "q": "A", "sec": 44, "rec": "Vincent Pourchaire", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/OIRPLEZESB/XC812571-Criquet-des-clairi%C3%A8res-Chrysochraon-dispar-dispar.mp3"}]}, {"g": "Criquets", "fr": "Criquet des genévriers", "sci": "Euthystira brachyptera", "st": "Disparu (Picardie)", "recs": [{"id": "920628", "q": "A", "sec": 136, "rec": "Leo", "cc": "Germany", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/ZCOEQJVSMK/XC920628-240708_kleine-Goldschrecke_Gesang_Cospoth_001_Tr1.mp3"}, {"id": "1168827", "q": "A", "sec": 25, "rec": "Milan van Hirtum", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/FZQTLNTEJW/XC1168827-260716_0051_Euthystira_brachyptera_Urbul.mp3"}, {"id": "967184", "q": "A", "sec": 30, "rec": "Julien Barataud", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-sa/4.0/", "licName": "CC BY-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/XLUOUFRZIU/XC967184-E-brachyptera-d22_Cipieres-06_2020-07-07_M00131+++.mp3"}]}, {"g": "Criquets", "fr": "Criquet ensanglanté", "sci": "Stethophyma grossum", "st": "Assez commun en zones humides — NT", "recs": [{"id": "824158", "q": "A", "sec": 3, "rec": "Frank Holzapfel", "cc": "Germany", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/NKZQLCJFUU/XC824158-230817-Stethophyma-grossum-Spontangesang-FH-1223-F3-ME66-Vol-+20-dB-HPF-400-Hz-12-dB-16bit.mp3"}, {"id": "930364", "q": "A", "sec": 10, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC930364-Stethophyma-grossum-0828_073439,дома,из-Заволжья-ААА.mp3"}, {"id": "829454", "q": "A", "sec": 48, "rec": "Stanislas Wroza", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC829454-Stetophyma-grossum-+++.mp3"}]}, {"g": "Criquets", "fr": "Criquet des roseaux", "sci": "Mecostethus parapleurus", "st": "Rare — à vérifier", "recs": []}, {"g": "Criquets", "fr": "Criquet bourdonneur", "sci": "Psophus stridulus", "st": "Disparu (Picardie)", "recs": [{"id": "823560", "q": "B", "sec": 3, "rec": "Cedric Mroczko", "cc": "France", "type": "wing rattle", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/TJSRKPHQNP/XC823560-230814_021.mp3"}, {"id": "1175370", "q": "A", "sec": 187, "rec": "Ulf Elman", "cc": "Sweden", "type": "flight song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LKSFUYYSUK/XC1175370-260901_0880-1_2-Trumgräshoppa-slåttergräshoppa.mp3"}, {"id": "934421", "q": "B", "sec": 3, "rec": "Cedric Mroczko", "cc": "Spain", "type": "crepitation", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/TJSRKPHQNP/XC934421-CM-025.mp3"}]}, {"g": "Sauterelles", "fr": "Grande Sauterelle verte", "sci": "Tettigonia viridissima", "st": "Très commune", "recs": [{"id": "1157133", "q": "A", "sec": 5, "rec": "Maxence Fouillade", "cc": "France", "type": "calling song, courtship song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/DERUHSPRBJ/XC1157133-20260714_214546_Tettigonia-viridissima.mp3"}, {"id": "1060772", "q": "A", "sec": 7, "rec": "Lionel Triboulin", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/publicdomain/zero/1.0/", "licName": "CC ZERO 1.0", "src": "https://xeno-canto.org/sounds/uploaded/RZQTFFPKYG/XC1060772-XC_Tettigonia-viridissima_Montcenis_02072025_1.mp3"}, {"id": "906121", "q": "A", "sec": 7, "rec": "Tomás Gris", "cc": "Spain", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/YJOTAUAXID/XC906121-Viridissima-2.1.mp3"}]}, {"g": "Sauterelles", "fr": "Decticelle cendrée", "sci": "Pholidoptera griseoaptera", "st": "Très commune", "recs": [{"id": "947430", "q": "A", "sec": 7, "rec": "Yohan Le Goff", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/XYPPYLGGAC/XC947430-pholidoptera-grisoaptera.mp3"}, {"id": "923604", "q": "A", "sec": 9, "rec": "brickegickel", "cc": "Italy", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/MCFGTDXKHO/XC923604-240726_006XC.mp3"}, {"id": "929352", "q": "A", "sec": 9, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC929352-Pholidoptera-griseoaptera-0823_004445,-Юбал,пасека,-АААВ2а.mp3"}]}, {"g": "Sauterelles", "fr": "Decticelle bariolée", "sci": "Roeseliana roeselii", "st": "Très commune", "recs": [{"id": "924801", "q": "A", "sec": 9, "rec": "Théo Trees", "cc": "France", "type": "courtship song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/RWKBAGAXJS/XC924801-ZOOM0003_TrLR.mp3"}, {"id": "826562", "q": "A", "sec": 10, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC826562-Roeseliana-roeselii-0830_113321,1AABBf.mp3"}, {"id": "752371", "q": "A", "sec": 11, "rec": "Baudewijn Odé", "cc": "Netherlands", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-sa/4.0/", "licName": "CC BY-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/PLNKGHYEDF/XC752371-dat006-014.mp3"}]}, {"g": "Sauterelles", "fr": "Decticelle bicolore", "sci": "Bicolorana bicolor", "st": "Peu commune", "recs": [{"id": "804523", "q": "A", "sec": 12, "rec": "Gautier Laurent", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/HIHTLXWFNR/XC804523-Decticelle-bicolore-chant.mp3"}, {"id": "907696", "q": "A", "sec": 9, "rec": "Dragan Chobanov", "cc": "Ukraine", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-sa/4.0/", "licName": "CC BY-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/EFMQJQEJPS/XC907696-2010P141.mp3"}, {"id": "1178785", "q": "A", "sec": 11, "rec": "Victor Aleksanov", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by/4.0/", "licName": "CC BY 4.0", "src": "https://xeno-canto.org/sounds/uploaded/PPKZNOWHBW/XC1178785-6-%D1%81%D0%B5%D0%BD%D1%82.%2C-13.00%E2%80%8B-%D0%B1%D0%B8%D0%BA%D0%BE%D0%BB%D0%BE%D1%80-.mp3"}]}, {"g": "Sauterelles", "fr": "Decticelle des bruyères", "sci": "Metrioptera brachyptera", "st": "Rare", "recs": [{"id": "766960", "q": "A", "sec": 38, "rec": "Stanislas Wroza", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC766960-Metrioptera-brachyptera-temps-réel.mp3"}, {"id": "828847", "q": "A", "sec": 49, "rec": "Leo", "cc": "Germany", "type": "", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/ZCOEQJVSMK/XC828847-230911_kurzflügelige_Beißschrecke_004_Tr1.mp3"}, {"id": "875009", "q": "B", "sec": 36, "rec": "K.-G. Heller", "cc": "Mongolia", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-sa/4.0/", "licName": "CC BY-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/KWCPMUXLJO/XC875009-mebr9702.mp3"}]}, {"g": "Sauterelles", "fr": "Decticelle chagrinée", "sci": "Platycleis albopunctata", "st": "Peu commune — NT", "recs": [{"id": "819956", "q": "A", "sec": 13, "rec": "Stanislas Wroza", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC819956-Platycleis-albopunctata-+-3.mp3"}, {"id": "1043493", "q": "A", "sec": 14, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC1043493-Platycleis-albopunctata-OR-240629_001.Ильина-гора,01-часа-AABB-6.mp3"}, {"id": "766962", "q": "A", "sec": 122, "rec": "Stanislas Wroza", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC766962-Platycleis-albopunctata-long-+---temps-réel.mp3"}]}, {"g": "Sauterelles", "fr": "Dectique verrucivore", "sci": "Decticus verrucivorus", "st": "Très rare — EN", "recs": [{"id": "818373", "q": "A", "sec": 5, "rec": "Cyrille Frey", "cc": "France", "type": "courtship song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/CRLWPIQUDQ/XC818373-Verrucivores_ChambostAllieres.mp3"}, {"id": "766762", "q": "A", "sec": 12, "rec": "Stanislas Wroza", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC766762-2021-08-11-Prapic-Decticus-verrucivorus-chant-accelere-+.mp3"}, {"id": "823180", "q": "A", "sec": 9, "rec": "Albert Lastukhin", "cc": "Russian Federation", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licName": "CC BY-NC-ND 4.0", "src": "https://xeno-canto.org/sounds/uploaded/LELYWQKUZX/XC823180-Decticus-verrucivorus-0816_132035,1A-2-type-fo.mp3"}]}, {"g": "Sauterelles", "fr": "Conocéphale gracieux", "sci": "Ruspolia nitidula", "st": "En expansion", "recs": [{"id": "766989", "q": "A", "sec": 60, "rec": "Stanislas Wroza", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC766989-Ruspolia-nitidula-+-temps-réel.mp3"}, {"id": "872619", "q": "A", "sec": 6, "rec": "CESARE_BRIZIO", "cc": "Italy", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/QZEBDKZGBI/XC872619-Ruspolia-nitidula-Panfilia-2022_07_19-2224_2CH96K16..mp3"}, {"id": "969330", "q": "A", "sec": 6, "rec": "Julien Barataud", "cc": "Italy", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-sa/4.0/", "licName": "CC BY-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/XLUOUFRZIU/XC969330-R-nitidula-d29_Magnano-IT_2021-07-30_16_53_33_M00016+++.mp3"}]}, {"g": "Sauterelles", "fr": "Éphippigère des vignes", "sci": "Ephippiger diurnus", "st": "Très rare — à vérifier", "recs": [{"id": "766764", "q": "A", "sec": 11, "rec": "Stanislas Wroza", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC766764-2021-08-11-Prapic-Ephippiger-diurnus-nuit-+.mp3"}, {"id": "754795", "q": "A", "sec": 9, "rec": "Baudewijn Odé", "cc": "Netherlands", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/PLNKGHYEDF/XC754795-EPHVIT_20180914_134037.mp3"}, {"id": "766945", "q": "A", "sec": 89, "rec": "Stanislas Wroza", "cc": "France", "type": "calling song", "lic": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "licName": "CC BY-NC-SA 4.0", "src": "https://xeno-canto.org/sounds/uploaded/SDPCHKOHRH/XC766945-Ephippiger-diurnus-++.mp3"}]}];
 
 const MILIEUX = {"sec": "Pelouses sèches et rases", "sable": "Dunes, landes et sables", "prairie": "Prairies et herbes hautes", "humide": "Zones humides", "friche": "Friches, talus et bords de chemins", "haie": "Haies, lisières et clairières", "urbain": "Jardins, villes et bâti"};
 const ECO = {"Gryllus campestris": {"m": [4, 5, 6, 7], "t": [], "h": "jour et soirée, devant le terrier", "mil": "Pelouses rases ensoleillées sur sable ou craie, avec sol nu ; talus exposés au sud", "c": ["sec", "sable"]}, "Oecanthus pellucens": {"m": [7, 8, 9, 10], "t": [6], "h": "dès la tombée de la nuit (parfois de jour par temps couvert)", "mil": "Friches, lisières arbustives, pelouses à végétation dense peu entretenue, même en ville", "c": ["friche", "haie", "urbain"]}, "Nemobius sylvestris": {"m": [6, 7, 8, 9, 10], "t": [], "h": "jour et nuit (chœurs)", "mil": "Litière de feuilles des lisières et clairières ensoleillées, broussailles, talus près des bois", "c": ["haie"]}, "Acheta domesticus": {"m": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "t": [], "h": "nuit", "mil": "Bâtiments, chaufferies, décharges ; rare en extérieur", "c": ["urbain"]}, "Gryllotalpa gryllotalpa": {"m": [5, 6], "t": [4], "h": "crépuscule et soirée", "mil": "Sols meubles, frais à humides : bords de zones humides, prairies humides, jardins et maraîchages", "c": ["humide", "urbain"]}, "Pteronemobius heydenii": {"m": [5, 6, 7], "t": [], "h": "toute la journée, parfois la nuit", "mil": "Zones humides chaudes : berges, bords d'étangs, prairies humides à sol nu", "c": ["humide"]}, "Eumodicogryllus bordigalensis": {"m": [5, 6, 7], "t": [8, 9], "h": "fin d'après-midi à minuit", "mil": "Sites secs, sableux ou caillouteux : friches, voies ferrées, délaissés urbains", "c": ["friche", "sable", "urbain"]}, "Pseudochorthippus parallelus": {"m": [6, 7, 8, 9, 10], "t": [11], "h": "jour", "mil": "Presque toutes les herbes un peu hautes : prairies, bords de routes, friches, zones humides", "c": ["prairie", "humide", "friche"]}, "Pseudochorthippus montanus": {"m": [7, 8, 9, 10], "t": [], "h": "jour", "mil": "Uniquement milieux humides : prairies humides, marais, tourbières alcalines", "c": ["humide"]}, "Chorthippus biguttulus": {"m": [6, 7, 8, 9, 10], "t": [], "h": "jour", "mil": "Quasi tous milieux ouverts plutôt secs : pelouses calcicoles, friches, talus, jardins peu tondus", "c": ["sec", "prairie", "friche", "urbain"]}, "Chorthippus brunneus": {"m": [6, 7, 8, 9, 10, 11], "t": [12], "h": "jour", "mil": "Végétation rase, sèche et ensoleillée avec sol nu : friches, talus, dunes, voies ferrées", "c": ["friche", "sec", "sable"]}, "Chorthippus mollis": {"m": [8, 9, 10, 11], "t": [7], "h": "jour", "mil": "Pelouses sèches, maigres et chaudes, sableuses ou calcaires", "c": ["sec", "sable"]}, "Chorthippus albomarginatus": {"m": [7, 8, 9, 10], "t": [], "h": "jour", "mil": "Prairies fraîches à humides, fossés, digues, arrière-dunes, bords de routes et parcs", "c": ["prairie", "humide", "friche"]}, "Chorthippus dorsatus": {"m": [7, 8, 9, 10], "t": [11], "h": "jour", "mil": "Prairies humides, marais, fossés, prairies extensives assez riches", "c": ["humide", "prairie"]}, "Euchorthippus declivus": {"m": [7, 8, 9, 10], "t": [], "h": "jour", "mil": "Prairies et pelouses extensives, sèches à moyennement humides, herbes hautes, friches", "c": ["prairie", "sec", "friche"]}, "Gomphocerippus rufus": {"m": [8, 9, 10, 11], "t": [7, 12], "h": "jour", "mil": "Pelouses calcicoles embroussaillées, lisières, versants sud abrités", "c": ["sec", "haie"]}, "Myrmeleotettix maculatus": {"m": [7, 8, 9, 10], "t": [6], "h": "jour", "mil": "Sol nu et végétation rase sur sols filtrants : dunes, landes, carrières, voies ferrées", "c": ["sable", "sec"]}, "Stenobothrus lineatus": {"m": [8, 9, 10], "t": [7], "h": "jour", "mil": "Pelouses calcicoles, landes, certaines dunes", "c": ["sec", "sable"]}, "Stenobothrus stigmaticus": {"m": [7, 8, 9], "t": [10], "h": "jour", "mil": "Pelouses très rases (5–10 cm), sèches, sur sable ou calcaire", "c": ["sec"]}, "Omocestus rufipes": {"m": [6, 7, 8, 9], "t": [10], "h": "jour", "mil": "Clairières, allées forestières, lisières, landes et pelouses près des bois", "c": ["haie", "sable"]}, "Omocestus haemorrhoidalis": {"m": [7, 8, 9, 10], "t": [], "h": "jour", "mil": "Pelouses rases, maigres, souvent pâturées, sèches", "c": ["sec"]}, "Omocestus viridulus": {"m": [7, 8, 9, 10], "t": [6, 11], "h": "jour", "mil": "Herbes hautes souvent fraîches ou humides, vieilles prairies peu fauchées ou pâturées", "c": ["prairie", "humide"]}, "Chrysochraon dispar": {"m": [7, 8, 9, 10], "t": [6], "h": "jour", "mil": "Végétation haute et dense non fauchée : cariçaies, roselières, mégaphorbiaies, clairières", "c": ["humide", "haie"]}, "Euthystira brachyptera": {"m": [6, 7, 8, 9, 10], "t": [], "h": "jour", "mil": "Végétation haute non fauchée : pelouses à brachypode, bas-marais, clairières", "c": ["prairie", "sec", "humide"]}, "Stethophyma grossum": {"m": [8, 9, 10], "t": [7, 11], "h": "jour", "mil": "Prairies humides, marais, tourbières, touradons de molinie", "c": ["humide"]}, "Mecostethus parapleurus": {"m": [7, 8, 9, 10], "t": [], "h": "jour", "mil": "Prairies humides et marais chauds de basse altitude, prairies de fauche tardive", "c": ["humide", "prairie"]}, "Psophus stridulus": {"m": [7, 8, 9, 10], "t": [6, 11], "h": "jour (crépitement en vol)", "mil": "Pelouses maigres et landes, souvent près des forêts", "c": ["sec", "haie"]}, "Tettigonia viridissima": {"m": [8, 9, 10], "t": [7, 11], "h": "fin d'après-midi et nuit, depuis buissons et arbres", "mil": "Haies, ronciers, friches, jardins, lisières", "c": ["haie", "friche", "urbain"]}, "Pholidoptera griseoaptera": {"m": [7, 8, 9, 10, 11], "t": [6], "h": "jour et nuit", "mil": "Ronciers, vieilles haies, lisières et allées forestières, friches", "c": ["haie", "friche"]}, "Roeseliana roeselii": {"m": [6, 7, 8, 9, 10], "t": [], "h": "surtout de jour, aussi les nuits chaudes", "mil": "Prairies et friches herbacées pas trop sèches, avec des bandes non fauchées", "c": ["prairie", "humide", "friche"]}, "Bicolorana bicolor": {"m": [7, 8, 9, 10], "t": [], "h": "jour", "mil": "Pelouses sèches hautes et maigres, non fauchées (brachypode) ; coteaux crayeux", "c": ["sec"]}, "Metrioptera brachyptera": {"m": [7, 8, 9, 10], "t": [11], "h": "jour", "mil": "Landes, clairières humides de bois sur sol acide, tourbières", "c": ["sable", "humide", "haie"]}, "Platycleis albopunctata": {"m": [7, 8, 9, 10], "t": [], "h": "jour", "mil": "Végétation basse et sèche : dunes, pelouses calcicoles, falaises, friches caillouteuses", "c": ["sec", "sable"]}, "Decticus verrucivorus": {"m": [7, 8, 9], "t": [10], "h": "jour, au soleil", "mil": "Mosaïque de sol nu, herbe rase et touffes hautes : pelouses calcicoles, landes", "c": ["sec", "sable"]}, "Ruspolia nitidula": {"m": [7, 8, 9, 10], "t": [], "h": "crépuscule et nuit", "mil": "Herbes hautes : prairies humides, berges, friches", "c": ["prairie", "humide", "friche"]}, "Ephippiger diurnus": {"m": [7, 8, 9, 10], "t": [], "h": "jour et nuit", "mil": "Milieux secs, chauds et structurés : friches buissonnantes, pelouses embroussaillées, lisières", "c": ["friche", "haie", "sec"]}};
+
 const GROUPS = [
-  {id:"Grillons", color:"var(--gr)"},
   {id:"Criquets", color:"var(--cr)"},
-  {id:"Sauterelles", color:"var(--sa)"}
+  {id:"Sauterelles", color:"var(--sa)"},
+  {id:"Grillons", color:"var(--gr)"}
 ];
+const GCOLOR = Object.fromEntries(GROUPS.map(g=>[g.id,g.color]));
+const GROUP_COVER = {Grillons:"Gryllus campestris", Criquets:"Stethophyma grossum", Sauterelles:"Tettigonia viridissima"};
+const GHEX = {Grillons:"#c9772b", Criquets:"#a88d12", Sauterelles:"#3f8a4a"};
+
 const STATUTS = ["Très commun","Commun","Assez commun","Peu commun","Rare","Très rare / exceptionnel","En expansion","Disparu (Picardie)"];
 function statutCat(st){
   const s = st.toLowerCase();
@@ -239,8 +427,12 @@ function statutCat(st){
   if (s.includes("rare")) return "Rare";
   return "Commun";
 }
-DATA.forEach(sp => sp.cat = statutCat(sp.st));
+DATA.forEach(sp => { sp.cat = statutCat(sp.st); });
 const SPECIES = DATA.filter(sp => sp.recs && sp.recs.length);
+const MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const MINI = ["J","F","M","A","M","J","J","A","S","O","N","D"];
+const MCOURT = ["Janv","Févr","Mars","Avr","Mai","Juin","Juil","Août","Sept","Oct","Nov","Déc"];
+const cap = s => s.replace(/^./, c=>c.toUpperCase());
 
 // ---------- quiz pièges ----------
 const PRESETS = [
@@ -298,20 +490,28 @@ const PRESETS = [
           "Dectique verrucivore : séries de clics qui s'accélèrent en un roulement continu."] }
 ];
 
-// ---------- état ----------
+// ---------- état (mémorisé sur l'appareil) ----------
 const store = {
   get(k, d){ try{ const v = localStorage.getItem("ortho_"+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem("ortho_"+k, JSON.stringify(v)); }catch(e){} }
 };
-const saved = store.get("settings", null);
+const saved = store.get("settings2", null);
 const state = {
-  groups: new Set(saved?.groups || GROUPS.map(g=>g.id)),
-  statuts: new Set(saved?.statuts || STATUTS),
-  unchecked: new Set(saved?.unchecked || []),   // espèces décochées explicitement
-  count: saved?.count || 10
+  qgroups: new Set(saved?.qgroups || GROUPS.map(g=>g.id)),
+  qst: new Set(saved?.qst || []),   // vide = tous
+  qmil: new Set(saved?.qmil || []), // vide = tous
+  unchecked: new Set(saved?.unchecked || []),
+  count: saved?.count || 10,
+  listen: {
+    groups: new Set(saved?.listen?.groups || GROUPS.map(g=>g.id)),
+    mil: new Set(saved?.listen?.mil || []),       // vide = tous
+    months: new Set(saved?.listen?.months || []), // vide = toute l'année
+    statuts: new Set(saved?.listen?.statuts || [])// vide = tous
+  }
 };
 function saveSettings(){
-  store.set("settings", {groups:[...state.groups], statuts:[...state.statuts], unchecked:[...state.unchecked], count:state.count});
+  store.set("settings2", {qgroups:[...state.qgroups], qst:[...state.qst], qmil:[...state.qmil], unchecked:[...state.unchecked], count:state.count,
+    listen:{groups:[...state.listen.groups], mil:[...state.listen.mil], months:[...state.listen.months], statuts:[...state.listen.statuts]}});
 }
 
 const $ = id => document.getElementById(id);
@@ -320,119 +520,22 @@ function el(tag, attrs={}, ...kids){
   for (const [k,v] of Object.entries(attrs)){
     if (k === "class") e.className = v;
     else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
-    else if (v !== null && v !== undefined) e.setAttribute(k, v);
+    else if (v !== null && v !== undefined && v !== false) e.setAttribute(k, v);
   }
-  for (const kid of kids.flat()) if (kid !== null && kid !== undefined) e.append(kid.nodeType ? kid : document.createTextNode(kid));
+  for (const kid of kids.flat()) if (kid !== null && kid !== undefined && kid !== false) e.append(kid.nodeType ? kid : document.createTextNode(kid));
   return e;
 }
+const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+const ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+const fmtDur = (n)=> n<60 ? `${n} s` : `${Math.floor(n/60)} min ${String(n%60).padStart(2,"0")}`;
 
-// espèces visibles = groupe + statut ; sélectionnées = visibles non décochées
-function visibleSpecies(){ return SPECIES.filter(sp => state.groups.has(sp.g) && state.statuts.has(sp.cat)); }
-function selectedSpecies(){ return visibleSpecies().filter(sp => !state.unchecked.has(sp.sci)); }
-
-// ---------- rendu config ----------
-function renderGroups(){
-  const box = $("groups"); box.innerHTML = "";
-  for (const g of GROUPS){
-    const n = SPECIES.filter(sp=>sp.g===g.id).length;
-    box.append(el("button", {class:"chip"+(state.groups.has(g.id)?" on":""), onclick(){
-      state.groups.has(g.id) ? state.groups.delete(g.id) : state.groups.add(g.id);
-      renderAll();
-    }}, el("span",{class:"dot",style:`background:${g.color}`}), `${g.id} (${n})`));
-  }
+// ---------- éléments communs ----------
+function chip(label, on, onclick, extra){ return el("button",{class:"chip"+(on?" on":"")+(extra?" "+extra:""), onclick}, label); }
+function countChips(boxId){
+  const box = $(boxId); box.innerHTML = "";
+  for (const c of [5,10,20]) box.append(chip(`${c} chants`, state.count===c, ()=>{ state.count=c; saveSettings(); renderAllCounts(); }));
 }
-function renderStatuts(){
-  const box = $("statuts"); box.innerHTML = "";
-  for (const s of STATUTS){
-    const n = SPECIES.filter(sp=>sp.cat===s && state.groups.has(sp.g)).length;
-    if (!SPECIES.some(sp=>sp.cat===s)) continue;
-    box.append(el("button", {class:"chip"+(state.statuts.has(s)?" on":""), onclick(){
-      state.statuts.has(s) ? state.statuts.delete(s) : state.statuts.add(s);
-      renderAll();
-    }}, `${s} (${n})`));
-  }
-}
-function renderSpecies(){
-  const box = $("species"); box.innerHTML = "";
-  const vis = visibleSpecies();
-  for (const g of GROUPS){
-    const list = vis.filter(sp=>sp.g===g.id);
-    if (!list.length) continue;
-    box.append(el("div",{class:"grp"}, g.id));
-    for (const sp of list){
-      const cb = el("input",{type:"checkbox"});
-      cb.checked = !state.unchecked.has(sp.sci);
-      cb.addEventListener("change", ()=>{ cb.checked ? state.unchecked.delete(sp.sci) : state.unchecked.add(sp.sci); updateCount(); saveSettings(); });
-      box.append(el("label",{title: sp.st}, cb, el("span",{}, sp.fr, el("span",{class:"sci"}, `${sp.sci} · ${sp.st}`))));
-    }
-  }
-  if (!vis.length) box.append(el("div",{class:"muted"},"Aucune espèce ne correspond à ces filtres."));
-  updateCount();
-}
-function updateCount(){
-  const n = selectedSpecies().length, v = visibleSpecies().length;
-  $("spCount").textContent = `— ${n} sélectionnée${n>1?"s":""} sur ${v}`;
-  $("start").disabled = n < 2;
-  $("setupErr").textContent = n < 2 ? "Sélectionne au moins 2 espèces." : "";
-}
-function renderCounts(){
-  const box = $("counts"); box.innerHTML = "";
-  for (const c of [5,10,20]){
-    box.append(el("button",{class:"chip"+(state.count===c?" on":""), onclick(){ state.count=c; renderCounts(); saveSettings(); }}, `${c} chants`));
-  }
-}
-const GCOLOR = Object.fromEntries(GROUPS.map(g=>[g.id,g.color]));
-function presetSpecies(p){ return p.sp.map(s=>SPECIES.find(x=>x.sci===s)).filter(Boolean); }
-function renderPresets(){
-  const box = $("presets"); box.innerHTML = "";
-  for (const p of PRESETS){
-    const list = presetSpecies(p);
-    if (list.length < 2) continue;
-    box.append(el("button",{class:"preset", onclick(){ startQuiz(list, null, p); }},
-      el("span",{class:"t"}, p.t),
-      el("span",{class:"s"}, p.sub),
-      el("span",{class:"s"}, list.map(s=>s.fr).join(" · ")),
-      el("span",{class:"dots"}, [...new Set(list.map(s=>s.g))].map(g=>el("i",{style:`background:${GCOLOR[g]}`, title:g})))
-    ));
-  }
-}
-function tipBox(p){
-  return el("div",{class:"tip"}, el("strong",{}, `Repères d'écoute (indicatifs) — ${p.t}`), el("ul",{}, p.tips.map(t=>el("li",{}, t))));
-}
-const MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
-const MINI = ["J","F","M","A","M","J","J","A","S","O","N","D"];
-const nowState = { m: new Date().getMonth()+1, late: false };
-function monthSpecies(m, late){
-  const main = SPECIES.filter(sp=>ECO[sp.sci]?.m.includes(m));
-  const extra = SPECIES.filter(sp=>ECO[sp.sci]?.t.includes(m));
-  return { main, extra, pool: late ? [...main, ...extra] : main };
-}
-function renderMonth(){
-  const {main, extra, pool} = monthSpecies(nowState.m, nowState.late);
-  $("mName").textContent = MOIS[nowState.m-1].replace(/^./, c=>c.toUpperCase());
-  $("mLate").classList.toggle("on", nowState.late);
-  const box = $("mList"); box.innerHTML = "";
-  for (const g of GROUPS){
-    const a = main.filter(s=>s.g===g.id), b = extra.filter(s=>s.g===g.id);
-    if (!a.length && !b.length) continue;
-    box.append(el("div",{}, el("span",{class:"dot",style:`display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:${g.color}`}),
-      el("strong",{}, g.id+" : "), a.map(s=>s.fr).join(", ") || "—",
-      b.length ? el("span",{class:"late"}, (a.length?" · ":"") + "précoces/tardifs : " + b.map(s=>s.fr).join(", ")) : null));
-  }
-  if (!main.length && !extra.length) box.append(el("div",{class:"muted"},"Aucun chant en extérieur ce mois-ci."));
-  const ok = pool.length >= 2;
-  $("mStart").disabled = !ok;
-  $("mStart").textContent = `Quiz du mois (${pool.length} espèce${pool.length>1?"s":""})`;
-  $("mErr").textContent = ok ? "" : "Pas assez d'espèces ce mois-ci pour un quiz" + (extra.length && !nowState.late ? " — essaie « + précoces / tardifs » ou un autre mois." : " — choisis un autre mois.");
-}
-$("mPrev").onclick = ()=>{ nowState.m = nowState.m===1 ? 12 : nowState.m-1; renderMonth(); };
-$("mNext").onclick = ()=>{ nowState.m = nowState.m===12 ? 1 : nowState.m+1; renderMonth(); };
-$("mLate").onclick = ()=>{ nowState.late = !nowState.late; renderMonth(); };
-$("mStart").onclick = ()=>{
-  const {pool} = monthSpecies(nowState.m, nowState.late);
-  if (pool.length < 2) return;
-  startQuiz(pool, null, {t:`Espèces de ${MOIS[nowState.m-1]}`, month:true});
-};
+function renderAllCounts(){ ["tCounts","mCounts"].forEach(countChips); }
 function ecoBox(sp){
   const e = ECO[sp.sci]; if (!e) return null;
   const months = el("span",{class:"months"}, MINI.map((x,i)=>el("i",{class: e.m.includes(i+1)?"on":(e.t.includes(i+1)?"t":""), title:MOIS[i]}, x)));
@@ -442,40 +545,253 @@ function ecoBox(sp){
     el("div",{}, el("span",{class:"lab"},"Milieux"), e.mil),
     el("div",{}, e.c.map(c=>el("span",{class:"mtag"}, MILIEUX[c]))));
 }
-function renderAll(){ renderMonth(); renderPresets(); renderGroups(); renderStatuts(); renderSpecies(); renderCounts(); saveSettings(); if (!$("library").classList.contains("hidden")) renderLibrary(); }
+function photoCredit(sci){
+  const c = PHOTO_CREDITS[sci]; if (!c) return null;
+  return el("div",{class:"credit"}, "Photo : ", el("a",{href:"https://commons.wikimedia.org/wiki/File:"+c[0], target:"_blank", rel:"noopener"}, c[1]), ` · ${c[2]} · Wikimedia Commons`);
+}
+function credit(rec){
+  const parts = [`XC${rec.id}`, rec.rec, rec.cc, rec.type, `qualité ${rec.q}`, fmtDur(rec.sec)].filter(Boolean);
+  return el("div",{class:"credit"}, el("a",{href:`https://xeno-canto.org/${rec.id}`, target:"_blank", rel:"noopener"}, parts.join(" · ")),
+    rec.lic ? el("span",{}, " · ", el("a",{href:rec.lic,target:"_blank",rel:"noopener"},"licence")) : null);
+}
+// fiche espèce illustrée, avec boutons d'écoute
+function speciesCard(sp, opts={}){
+  const stats = store.get("stats", {})[sp.sci];
+  const recs = el("div",{class:"recs"});
+  sp.recs.forEach((r,i)=>{
+    const b = el("button",{class:"mini", title:`XC${r.id} · ${r.rec} · ${r.cc} · ${r.type||""}`});
+    b.innerHTML = ICON_PLAY + `<span>Son ${i+1} · ${fmtDur(r.sec)}</span>`;
+    b.onclick = ()=> toggleMini(b, r.src);
+    recs.append(b);
+  });
+  return el("div",{class:"spcard"},
+    el("div",{class:"ph"},
+      PHOTOS[sp.sci] ? el("img",{src:PHOTOS[sp.sci], alt:sp.fr, loading:"lazy"}) : null,
+      el("span",{class:"grp", style:`background:${GHEX[sp.g]}`}, sp.g.replace(/s$/,""))),
+    el("div",{class:"bd"},
+      el("div",{}, el("div",{class:"name"}, sp.fr), el("div",{class:"sci"}, sp.sci)),
+      el("div",{class:"tags"}, el("span",{class:"tag"}, sp.st),
+        opts.late ? el("span",{class:"tag"}, "précoce / tardif") : null,
+        stats ? el("span",{class:"tag ok"}, `${stats.ok}/${stats.n} réussis`) : null),
+      recs,
+      el("details",{class:"more"}, el("summary",{},"Écologie et crédits"), ecoBox(sp), photoCredit(sp.sci),
+        el("div",{class:"credit"}, ...sp.recs.map((r,i)=>[i?" · ":"Sons : ", el("a",{href:`https://xeno-canto.org/${r.id}`,target:"_blank",rel:"noopener"}, `XC${r.id} (${r.rec}, ${r.cc}, ${r.licName||"CC"})`)])))
+    ));
+}
 
-$("stAll").onclick = ()=>{ state.statuts = new Set(STATUTS); renderAll(); };
-$("stNone").onclick = ()=>{ state.statuts.clear(); renderAll(); };
-$("spAll").onclick = ()=>{ visibleSpecies().forEach(sp=>state.unchecked.delete(sp.sci)); renderSpecies(); saveSettings(); };
-$("spNone").onclick = ()=>{ visibleSpecies().forEach(sp=>state.unchecked.add(sp.sci)); renderSpecies(); saveSettings(); };
+// ---------- ÉCOUTER ----------
+function listenSpecies(){
+  const L = state.listen;
+  return SPECIES.filter(sp=>{
+    if (!L.groups.has(sp.g)) return false;
+    const e = ECO[sp.sci];
+    if (L.mil.size && !(e && e.c.some(c=>L.mil.has(c)))) return false;
+    if (L.months.size && !(e && [...e.m, ...e.t].some(m=>L.months.has(m)))) return false;
+    if (L.statuts.size && !L.statuts.has(sp.cat)) return false;
+    return true;
+  });
+}
+function toggleIn(set, v){ set.has(v) ? set.delete(v) : set.add(v); }
+function renderListen(){
+  const L = state.listen;
+  const g = $("lGroups"); g.innerHTML = "";
+  for (const x of GROUPS) g.append(chip([el("span",{class:"dot",style:`background:${x.color}`}), x.id], L.groups.has(x.id), ()=>{ toggleIn(L.groups,x.id); if(!L.groups.size) L.groups.add(x.id); renderListen(); }));
+  const m = $("lMil"); m.innerHTML = "";
+  for (const [k,v] of Object.entries(MILIEUX)) m.append(chip(v, L.mil.has(k), ()=>{ toggleIn(L.mil,k); renderListen(); }, "sm"));
+  const mo = $("lMon"); mo.innerHTML = "";
+  MOIS.forEach((x,i)=> mo.append(chip(MCOURT[i], L.months.has(i+1), ()=>{ toggleIn(L.months,i+1); renderListen(); }, "sm")));
+  const s = $("lSt"); s.innerHTML = "";
+  for (const st of STATUTS){ if (!SPECIES.some(sp=>sp.cat===st)) continue; s.append(chip(st, L.statuts.has(st), ()=>{ toggleIn(L.statuts,st); renderListen(); }, "sm")); }
+  const list = listenSpecies();
+  $("pageTitle").textContent = "Écouter" + (L.groups.size===1 ? " · " + [...L.groups][0] : "");
+  $("lCount").textContent = `${list.length} espèce${list.length>1?"s":""}`;
+  const box = $("lList"); box.innerHTML = "";
+  if (!list.length) box.append(el("div",{class:"card muted"},"Aucune espèce ne correspond à ces filtres."));
+  for (const sp of list) box.append(speciesCard(sp));
+  $("lQuiz").disabled = list.length < 2;
+  $("lQuiz").textContent = list.length < 2 ? "Quiz : il faut au moins 2 espèces" : `Quiz avec ces ${list.length} espèces`;
+  saveSettings();
+}
+$("lMilAll").onclick = ()=>{ state.listen.mil.clear(); renderListen(); };
+$("lMonAll").onclick = ()=>{ state.listen.months.clear(); renderListen(); };
+$("lStAll").onclick = ()=>{ state.listen.statuts.clear(); renderListen(); };
+$("lQuiz").onclick = ()=>{ const l = listenSpecies(); if (l.length>=2) startQuiz(l, null, {t:"Sélection Écouter", free:true}, "listen"); };
+
+function renderPick(){
+  const box = $("pickList"); box.innerHTML = "";
+  const sub = {Criquets:"Crécelles, chirps et crescendos, de jour au soleil", Sauterelles:"Grésillements, « tsip » et bourdonnements, souvent le soir", Grillons:"Trilles et cri-cri, du printemps à l'automne"};
+  for (const g of ["Criquets","Sauterelles","Grillons"]){
+    const n = SPECIES.filter(sp=>sp.g===g).length;
+    box.append(el("button",{class:"bp", onclick(){ state.listen.groups = new Set([g]); show("listen"); }},
+      el("img",{src:groupCover(g), alt:""}), el("span",{class:"tx"}, el("span",{class:"t"}, g), el("span",{class:"s"}, `${n} espèces · ${sub[g]}`))));
+  }
+  box.append(el("button",{class:"bp all", onclick(){ state.listen.groups = new Set(GROUPS.map(x=>x.id)); show("listen"); }},
+    el("span",{class:"tx"}, el("span",{class:"t"}, "Tout écouter"), el("span",{class:"s"}, `Les ${SPECIES.length} espèces`))));
+}
+
+// ---------- ESPÈCES DU MOMENT ----------
+const nowState = { m: new Date().getMonth()+1, late: false };
+function monthSpecies(m, late){
+  const main = SPECIES.filter(sp=>ECO[sp.sci]?.m.includes(m));
+  const extra = SPECIES.filter(sp=>ECO[sp.sci]?.t.includes(m));
+  return { main, extra, pool: late ? [...main, ...extra] : main };
+}
+function renderNow(){
+  const {main, extra, pool} = monthSpecies(nowState.m, nowState.late);
+  $("mName").textContent = cap(MOIS[nowState.m-1]);
+  $("mLate").classList.toggle("on", nowState.late);
+  $("mSum").textContent = main.length ? `${main.length} espèce${main.length>1?"s":""} en pleine saison de chant` + (extra.length ? ` · ${extra.length} précoce${extra.length>1?"s":""} ou tardive${extra.length>1?"s":""}` : "") : "Aucun chant en extérieur ce mois-ci.";
+  const box = $("mList"); box.innerHTML = "";
+  const shown = nowState.late ? [...main.map(s=>[s,false]), ...extra.map(s=>[s,true])] : main.map(s=>[s,false]);
+  for (const g of GROUPS){
+    const list = shown.filter(([s])=>s.g===g.id);
+    if (!list.length) continue;
+    box.append(el("div",{class:"sec-t"}, el("span",{class:"dot",style:`background:${g.color}`}), `${g.id} (${list.length})`));
+    box.append(el("div",{class:"spgrid"}, list.map(([s,late])=>speciesCard(s,{late}))));
+  }
+  const ok = pool.length >= 2;
+  $("mStart").disabled = !ok;
+  $("mStart").textContent = ok ? `Lancer (${pool.length} espèces)` : "Lancer";
+  $("mErr").textContent = ok ? "" : "Pas assez d'espèces ce mois-ci pour un quiz" + (extra.length && !nowState.late ? " — essaie « + précoces / tardifs » ou un autre mois." : " — choisis un autre mois.");
+}
+$("mPrev").onclick = ()=>{ nowState.m = nowState.m===1 ? 12 : nowState.m-1; renderNow(); };
+$("mNext").onclick = ()=>{ nowState.m = nowState.m===12 ? 1 : nowState.m+1; renderNow(); };
+$("mLate").onclick = ()=>{ nowState.late = !nowState.late; renderNow(); };
+$("mStart").onclick = ()=>{
+  const {pool} = monthSpecies(nowState.m, nowState.late);
+  if (pool.length >= 2) startQuiz(pool, null, {t:`Espèces de ${MOIS[nowState.m-1]}`, free:true}, "now");
+};
+
+// ---------- QUIZ PAR ESPÈCES ----------
+function setupVisible(){
+  return SPECIES.filter(sp=>{
+    if (!state.qgroups.has(sp.g)) return false;
+    if (state.qst.size && !state.qst.has(sp.cat)) return false;
+    const e = ECO[sp.sci];
+    if (state.qmil.size && !(e && e.c.some(c=>state.qmil.has(c)))) return false;
+    return true;
+  });
+}
+function setupSelected(){ return setupVisible().filter(sp => !state.unchecked.has(sp.sci)); }
+function groupCover(g){ return PHOTOS[GROUP_COVER[g]] || ""; }
+function renderQPick(){
+  const box = $("qPickList"); box.innerHTML = "";
+  for (const g of ["Criquets","Sauterelles","Grillons"]){
+    const n = SPECIES.filter(sp=>sp.g===g).length;
+    box.append(el("button",{class:"bp", onclick(){ state.qgroups = new Set([g]); show("qsetup"); }},
+      el("img",{src:groupCover(g), alt:""}), el("span",{class:"tx"}, el("span",{class:"t"}, g), el("span",{class:"s"}, `${n} espèces`))));
+  }
+  box.append(el("button",{class:"bp all", onclick(){ state.qgroups = new Set(GROUPS.map(x=>x.id)); show("qsetup"); }},
+    el("span",{class:"tx"}, el("span",{class:"t"}, "Tous les groupes"), el("span",{class:"s"}, `Les ${SPECIES.length} espèces`))));
+}
+function speciesRow(sp){
+  const on = !state.unchecked.has(sp.sci);
+  return el("button",{class:"prow"+(on?" on":""), "aria-pressed": on?"true":"false", onclick(){
+      state.unchecked.has(sp.sci) ? state.unchecked.delete(sp.sci) : state.unchecked.add(sp.sci);
+      const now = !state.unchecked.has(sp.sci);
+      this.classList.toggle("on", now); this.setAttribute("aria-pressed", now?"true":"false");
+      updateSetupCount(); saveSettings();
+    }},
+    el("span",{class:"ck"},"✓"),
+    el("span",{class:"nm"}, el("b",{}, sp.fr), el("i",{}, sp.sci)),
+    el("span",{class:"st"}, sp.st));
+}
+function renderSpeciesChecklist(){
+  const box = $("species"); box.innerHTML = "";
+  const vis = setupVisible();
+  const several = state.qgroups.size > 1;
+  for (const g of GROUPS){
+    const list = vis.filter(sp=>sp.g===g.id);
+    if (!list.length) continue;
+    if (several){
+      const allOn = list.every(sp=>!state.unchecked.has(sp.sci));
+      box.append(el("div",{class:"gh"}, el("span",{}, el("span",{class:"dot",style:`background:${g.color}`}), `${g.id} (${list.length})`),
+        el("a",{onclick(){ list.forEach(sp=> allOn ? state.unchecked.add(sp.sci) : state.unchecked.delete(sp.sci)); renderSpeciesChecklist(); saveSettings(); }}, allOn ? "tout retirer" : "tout sélectionner")));
+    }
+    list.forEach(sp=>box.append(speciesRow(sp)));
+  }
+  if (!vis.length) box.append(el("div",{class:"card muted"},"Aucune espèce ne correspond à la rareté et au milieu choisis."));
+  updateSetupCount();
+}
+function renderQFilters(){
+  const st = $("qSt"); st.innerHTML = "";
+  for (const x of STATUTS){
+    if (!SPECIES.some(sp=>sp.cat===x && state.qgroups.has(sp.g))) continue;
+    st.append(chip(x, state.qst.has(x), ()=>{ toggleIn(state.qst,x); renderQFilters(); renderSpeciesChecklist(); saveSettings(); }, "sm"));
+  }
+  const m = $("qMil"); m.innerHTML = "";
+  for (const [k,v] of Object.entries(MILIEUX)) m.append(chip(v, state.qmil.has(k), ()=>{ toggleIn(state.qmil,k); renderQFilters(); renderSpeciesChecklist(); saveSettings(); }, "sm"));
+  const n = state.qst.size + state.qmil.size;
+  $("sRef").textContent = n ? `${n} filtre${n>1?"s":""} actif${n>1?"s":""}` : "aucun filtre";
+}
+function renderSegCounts(){
+  const box = $("qCounts"); box.innerHTML = "";
+  for (const c of [5,10,20]) box.append(el("button",{class:state.count===c?"on":"", onclick(){ state.count=c; saveSettings(); renderSegCounts(); updateSetupCount(); }}, `${c} chants`));
+}
+function updateSetupCount(){
+  const n = setupSelected().length, v = setupVisible().length;
+  $("selN").textContent = n;
+  $("selTxt").textContent = ` / ${v} sélectionnée${n>1?"s":""}`;
+  $("start").disabled = n < 2;
+  $("start").textContent = n < 2 ? "Sélectionne au moins 2 espèces" : `Commencer le quiz · ${n} espèces`;
+  $("setupErr").textContent = "";
+}
+function renderSetup(){ if (current!=="qsetup" && current!=="quiz" && current!=="result") $("qRefine").removeAttribute("open"); renderQFilters(); renderSpeciesChecklist(); renderSegCounts(); saveSettings(); }
+$("qStAll").onclick = ()=>{ state.qst.clear(); renderSetup(); };
+$("qMilAll").onclick = ()=>{ state.qmil.clear(); renderSetup(); };
+$("spAll").onclick = ()=>{ setupVisible().forEach(sp=>state.unchecked.delete(sp.sci)); renderSpeciesChecklist(); saveSettings(); };
+$("spNone").onclick = ()=>{ setupVisible().forEach(sp=>state.unchecked.add(sp.sci)); renderSpeciesChecklist(); saveSettings(); };
+$("start").onclick = ()=>{ const pool = setupSelected(); if (pool.length >= 2) startQuiz(pool, null, null, "qsetup"); };
+
+// ---------- QUIZ PIÈGE ----------
+function presetSpecies(p){ return p.sp.map(s=>SPECIES.find(x=>x.sci===s)).filter(Boolean); }
+function renderTraps(){
+  countChips("tCounts");
+  const box = $("presets"); box.innerHTML = "";
+  for (const p of PRESETS){
+    const list = presetSpecies(p);
+    if (list.length < 2) continue;
+    box.append(el("button",{class:"preset", onclick(){ startQuiz(list, null, p, "traps"); }},
+      el("span",{class:"t"}, p.t),
+      el("span",{class:"s"}, p.sub),
+      el("span",{class:"faces"}, list.map(s=> PHOTOS[s.sci] ? el("img",{src:PHOTOS[s.sci], alt:s.fr, title:s.fr, loading:"lazy"}) : null)),
+      el("span",{class:"s"}, list.map(s=>s.fr).join(" · ")),
+      el("span",{class:"go"}, `Lancer · ${list.length} espèces →`)));
+  }
+}
+function tipBox(p){
+  return el("div",{class:"tip"}, el("strong",{}, `Repères d'écoute (indicatifs) — ${p.t}`), el("ul",{}, p.tips.map(t=>el("li",{}, t))));
+}
 
 // ---------- audio ----------
 const audio = new Audio();
 audio.preload = "auto";
 let onAudioEnd = null;
-const fmtDur = (n)=> n<60 ? `${n} s` : `${Math.floor(n/60)} min ${String(n%60).padStart(2,"0")}`;
 audio.addEventListener("timeupdate", ()=>{ const d = audio.duration || 1; $("qBar").style.width = (100*audio.currentTime/d)+"%"; });
 audio.addEventListener("ended", ()=>{ setPlayIcon(false); onAudioEnd && onAudioEnd(); });
 audio.addEventListener("pause", ()=>{ setPlayIcon(false); });
 audio.addEventListener("play", ()=>{ setPlayIcon(true); });
-const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
-const ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
 function setPlayIcon(p){ $("qPlay").innerHTML = p ? ICON_PAUSE : ICON_PLAY; }
 function playSrc(src){
-  if (audio.src !== src) audio.src = src;
-  else audio.currentTime = 0;
+  if (audio.src !== src) audio.src = src; else audio.currentTime = 0;
   return audio.play().catch(()=>{ $("qHint").textContent = "Lecture impossible — vérifie ta connexion internet."; });
 }
+let miniBtn = null;
+function setMini(btn, on){ if (!btn) return; btn.classList.toggle("playing", on); const svg = btn.querySelector("svg"); if (svg) svg.outerHTML = on ? ICON_PAUSE : ICON_PLAY; }
+function toggleMini(btn, src){
+  if (miniBtn === btn && !audio.paused){ audio.pause(); setMini(btn,false); return; }
+  if (miniBtn) setMini(miniBtn,false);
+  miniBtn = btn; setMini(btn,true);
+  onAudioEnd = ()=>{ setMini(btn,false); onAudioEnd = null; };
+  audio.src = src; audio.play().catch(()=>setMini(btn,false));
+}
+function stopAudio(){ audio.pause(); if (miniBtn) setMini(miniBtn,false); miniBtn = null; onAudioEnd = null; }
 
 // ---------- quiz ----------
 let quiz = null;
 function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-
 function buildQuestions(pool, n){
-  // répartit les questions entre espèces aussi équitablement que possible, enregistrements variés
-  const qs = [];
-  const used = new Map(); // sci -> set d'ids déjà utilisés
-  let bag = [];
+  const qs = [], used = new Map(); let bag = [];
   while (qs.length < n){
     if (!bag.length) bag = shuffle([...pool]);
     const sp = bag.pop();
@@ -483,9 +799,8 @@ function buildQuestions(pool, n){
     let recs = sp.recs.filter(r=>!u.has(r.id));
     if (!recs.length){ u.clear(); recs = sp.recs; }
     const rec = recs[Math.floor(Math.random()*recs.length)];
-    u.add(rec.id); used.set(sp.sci, u);
-    // évite deux fois de suite la même espèce si possible
     if (qs.length && qs[qs.length-1].sp.sci === sp.sci && pool.length > 1){ bag.unshift(sp); continue; }
+    u.add(rec.id); used.set(sp.sci, u);
     qs.push({sp, rec});
   }
   return qs;
@@ -494,30 +809,28 @@ function choicesFor(sp, pool){
   const others = pool.filter(o=>o.sci!==sp.sci);
   const same = shuffle(others.filter(o=>o.g===sp.g));
   const diff = shuffle(others.filter(o=>o.g!==sp.g));
-  const picks = [...same, ...diff].slice(0, Math.min(3, others.length));
-  return shuffle([sp, ...picks]);
+  return shuffle([sp, ...[...same, ...diff].slice(0, Math.min(3, others.length))]);
 }
-function startQuiz(pool, questions, preset){
-  quiz = { pool, preset: preset || null, qs: questions || buildQuestions(pool, state.count), i: 0, score: 0, errors: [] };
+function startQuiz(pool, questions, preset, origin){
+  stopAudio();
+  quiz = { pool, preset: preset || null, origin: origin || (quiz && quiz.origin) || "home", qs: questions || buildQuestions(pool, state.count), i: 0, score: 0, errors: [] };
   show("quiz");
   showQuestion();
 }
 function showQuestion(){
   const q = quiz.qs[quiz.i];
   q.answered = false;
-  $("qTitle").textContent = (quiz.preset ? quiz.preset.t + " — " : "") + `chant ${quiz.i+1} / ${quiz.qs.length}`;
+  $("qTitle").textContent = `Chant ${quiz.i+1} / ${quiz.qs.length}`;
   $("qScore").textContent = `${quiz.score} bonne${quiz.score>1?"s":""} réponse${quiz.score>1?"s":""}`;
   $("qProg").style.width = (100*quiz.i/quiz.qs.length)+"%";
   $("qBar").style.width = "0";
-  $("qHint").textContent = "Clique pour écouter le chant";
+  $("qHint").textContent = "Appuie pour écouter le chant";
   $("qFeedback").className = "feedback"; $("qFeedback").innerHTML = "";
   $("qNext").classList.add("hidden");
   audio.pause(); audio.src = q.rec.src; setPlayIcon(false);
   const box = $("qAnswers"); box.innerHTML = "";
-  const choices = (quiz.preset && !quiz.preset.month) ? shuffle([...quiz.pool]) : choicesFor(q.sp, quiz.pool);
-  for (const c of choices){
-    box.append(el("button",{class:"ans", "data-sci":c.sci, onclick(){ answer(c); }}, c.fr, el("span",{class:"sci"}, c.sci)));
-  }
+  const choices = (quiz.preset && quiz.preset.tips) ? shuffle([...quiz.pool]) : choicesFor(q.sp, quiz.pool);
+  for (const c of choices) box.append(el("button",{class:"ans", "data-sci":c.sci, onclick(){ answer(c); }}, c.fr, el("span",{class:"sci"}, c.sci)));
 }
 $("qPlay").onclick = ()=>{
   if (!quiz) return;
@@ -538,39 +851,22 @@ function answer(choice){
     if (b.dataset.sci === q.sp.sci){
       b.classList.add("good");
       if (PHOTOS[q.sp.sci]) b.prepend(el("img",{class:"ansimg", src:PHOTOS[q.sp.sci], alt:q.sp.fr}));
-    }
-    else if (b.dataset.sci === choice.sci) b.classList.add("bad");
+    } else if (b.dataset.sci === choice.sci) b.classList.add("bad");
   }
   const fb = $("qFeedback");
   fb.className = "feedback " + (ok ? "good" : "bad");
   fb.innerHTML = "";
-  fb.append(
-    el("strong",{}, ok ? "Bravo ! " : "Raté. "),
+  fb.append(el("strong",{}, ok ? "Bravo ! " : "Raté. "),
     `C'était ${q.sp.fr} (`, el("em",{}, q.sp.sci), `) — ${q.sp.g.toLowerCase()} · ${q.sp.st}.`,
-    credit(q.rec),
-    photoCredit(q.sp.sci),
-    ecoBox(q.sp)
-  );
+    credit(q.rec), photoCredit(q.sp.sci), ecoBox(q.sp));
   if (quiz.preset?.tips) fb.append(tipBox(quiz.preset));
   $("qScore").textContent = `${quiz.score} bonne${quiz.score>1?"s":""} réponse${quiz.score>1?"s":""}`;
   $("qNext").textContent = quiz.i+1 < quiz.qs.length ? "Suivant" : "Voir le résultat";
   $("qNext").classList.remove("hidden");
+  $("qNext").scrollIntoView({behavior:"smooth", block:"nearest"});
 }
-function photoCredit(sci){
-  const c = PHOTO_CREDITS[sci]; if (!c) return null;
-  return el("div",{class:"credit"}, "Photo : ", el("a",{href:"https://commons.wikimedia.org/wiki/File:"+c[0], target:"_blank", rel:"noopener"}, c[1]), ` · ${c[2]} · Wikimedia Commons`);
-}
-function credit(rec){
-  const parts = [`XC${rec.id}`, rec.rec, rec.cc, rec.type, `qualité ${rec.q}`, fmtDur(rec.sec)].filter(Boolean);
-  return el("div",{class:"credit"}, el("a",{href:`https://xeno-canto.org/${rec.id}`, target:"_blank", rel:"noopener"}, parts.join(" · ")),
-    rec.lic ? el("span",{}, " · ", el("a",{href:rec.lic,target:"_blank",rel:"noopener"},"licence")) : null);
-}
-$("qNext").onclick = ()=>{
-  quiz.i++;
-  if (quiz.i < quiz.qs.length) showQuestion(); else showResult();
-};
-$("qQuit").onclick = ()=>{ audio.pause(); if (quiz && quiz.i>0) showResult(true); else show("setup"); };
-
+$("qNext").onclick = ()=>{ quiz.i++; if (quiz.i < quiz.qs.length){ showQuestion(); window.scrollTo(0,0); } else showResult(); };
+$("qQuit").onclick = ()=>{ audio.pause(); if (quiz && (quiz.i>0 || quiz.qs[0].answered)) showResult(true); else show(quiz?.origin || "home"); };
 function showResult(partial){
   audio.pause();
   const done = partial ? quiz.i + (quiz.qs[quiz.i]?.answered ? 1 : 0) : quiz.qs.length;
@@ -579,97 +875,98 @@ function showResult(partial){
   $("rMsg").textContent = pct >= 90 ? "Excellent, ces chants sont bien acquis." :
                           pct >= 70 ? "Bien joué. Encore quelques confusions à travailler." :
                           pct >= 40 ? "C'est en progrès : réécoute les espèces ci-dessous." :
-                                      "Prends le temps de réécouter les chants de référence (onglet Écouter).";
+                                      "Prends le temps de réécouter les chants de référence (rubrique Écouter).";
   $("rTip").innerHTML = ""; if (quiz.preset?.tips) $("rTip").append(tipBox(quiz.preset));
   const tb = $("rErrors"); tb.innerHTML = "";
   $("rErrorsCard").classList.toggle("hidden", !quiz.errors.length);
   $("rRetryErr").classList.toggle("hidden", !quiz.errors.length);
   for (const e of quiz.errors){
-    const btn = el("button",{class:"mini", onclick(){ toggleMini(btn, e.q.rec.src); }}, "▶ réécouter");
+    const btn = el("button",{class:"mini"}); btn.innerHTML = ICON_PLAY + "<span>réécouter</span>";
+    btn.onclick = ()=> toggleMini(btn, e.q.rec.src);
     tb.append(el("tr",{},
       el("td",{}, el("strong",{}, e.q.sp.fr), el("div",{class:"muted"}, el("em",{}, e.q.sp.sci))),
-      el("td",{}, e.given.fr),
-      el("td",{}, btn)));
+      el("td",{}, e.given.fr), el("td",{}, btn)));
   }
   show("result");
 }
-$("rBack").onclick = ()=> show("setup");
-$("rAgain").onclick = ()=> startQuiz(quiz.pool, null, quiz.preset);
-$("rRetryErr").onclick = ()=>{
-  const qs = shuffle(quiz.errors.map(e=>({sp:e.q.sp, rec:e.q.rec})));
-  startQuiz(quiz.pool, qs, quiz.preset);
-};
-$("start").onclick = ()=>{
-  const pool = selectedSpecies();
-  if (pool.length < 2) return;
-  startQuiz(pool);
-};
-
+$("rBack").onclick = ()=> show(quiz?.origin || "home");
+$("rAgain").onclick = ()=> startQuiz(quiz.pool, null, quiz.preset, quiz.origin);
+$("rRetryErr").onclick = ()=> startQuiz(quiz.pool, shuffle(quiz.errors.map(e=>({sp:e.q.sp, rec:e.q.rec}))), quiz.preset, quiz.origin);
 function recordStat(sci, ok){
   const st = store.get("stats", {});
   const s = st[sci] || {ok:0, n:0}; s.n++; if (ok) s.ok++; st[sci] = s;
   store.set("stats", st);
 }
 
-// ---------- bibliothèque ----------
-let miniBtn = null;
-function toggleMini(btn, src){
-  if (miniBtn === btn && !audio.paused){ audio.pause(); btn.classList.remove("playing"); return; }
-  if (miniBtn) miniBtn.classList.remove("playing");
-  miniBtn = btn; btn.classList.add("playing");
-  onAudioEnd = ()=>{ btn.classList.remove("playing"); onAudioEnd = null; };
-  audio.src = src; audio.play().catch(()=>btn.classList.remove("playing"));
-}
-function renderLibrary(){
-  const box = $("libList"); box.innerHTML = "";
-  const stats = store.get("stats", {});
-  const list = selectedSpecies();
-  if (!list.length){ box.append(el("div",{class:"muted"},"Aucune espèce sélectionnée dans les réglages.")); return; }
-  for (const sp of list){
-    const s = stats[sp.sci];
-    const recs = el("div",{class:"lib-recs"});
-    sp.recs.forEach((r,i)=>{
-      const b = el("button",{class:"mini", title:`XC${r.id} · ${r.rec} · ${r.cc}`}, `▶ son ${i+1} · ${fmtDur(r.sec)} · ${r.q}`);
-      b.onclick = ()=> toggleMini(b, r.src);
-      recs.append(b);
-    });
-    box.append(el("div",{class:"lib-sp"},
-      el("div",{}, el("span",{class:"name"}, sp.fr), " ", el("span",{class:"sci"}, sp.sci),
-        el("span",{class:"tag"}, sp.g), el("span",{class:"tag"}, sp.st),
-        s ? el("span",{class:"tag"}, `${s.ok}/${s.n} réussis`) : null),
-      recs,
-      el("div",{class:"credit"}, ...sp.recs.map((r,i)=>[i?" · ":"", el("a",{href:`https://xeno-canto.org/${r.id}`,target:"_blank",rel:"noopener"}, `XC${r.id} (${r.rec}, ${r.cc})`)]))
-    ));
-  }
-}
-
 // ---------- navigation ----------
-function show(id){
-  for (const s of ["setup","quiz","result","library"]) $(s).classList.toggle("hidden", s!==id);
+const PAGES = {
+  home:  {title:""},
+  listenPick:{title:"Écouter", render: renderPick},
+  listen:{title:"Écouter", render: renderListen},
+  now:   {title:"Les espèces du moment", render: renderNow},
+  qPick: {title:"Quiz par espèces", render: renderQPick},
+  qsetup:{title:"Quiz par espèces", render: renderSetup},
+  traps: {title:"Quiz piège", render: renderTraps},
+  quiz:  {title:"Quiz"},
+  result:{title:"Résultat"}
+};
+let current = "home";
+function show(id, fromHistory){
+  if (id !== "quiz" && id !== "result") stopAudio();
+  for (const p of Object.keys(PAGES)) $(p).classList.toggle("hidden", p!==id);
+  $("topbar").classList.toggle("hidden", id==="home");
   $("homeConfirm").classList.add("hidden");
-  $("tabHome").classList.toggle("on", id==="setup");
-  $("tabQuiz").classList.toggle("on", id==="quiz" || id==="result");
-  $("tabLib").classList.toggle("on", id==="library");
-  if (id !== "quiz"){ onAudioEnd = null; }
+  const t = (id==="quiz" || id==="result") && quiz ? (quiz.preset ? quiz.preset.t : PAGES[quiz.origin]?.title || "Quiz") : PAGES[id].title;
+  $("pageTitle").textContent = id==="listen" ? "Écouter" + (state.listen.groups.size===1 ? " · " + [...state.listen.groups][0] : "")
+    : id==="qsetup" ? "Quiz · " + (state.qgroups.size===1 ? [...state.qgroups][0] : "tous les groupes") : t;
+  const backTo = (id==="quiz" || id==="result") ? (quiz?.origin || "home") : (id==="listen" ? "listenPick" : id==="qsetup" ? "qPick" : "home");
+  $("backLbl").textContent = backTo==="home" ? "Accueil" : "Retour";
+  $("backBtn").dataset.to = backTo;
+  PAGES[id].render && PAGES[id].render();
+  if (id === "home") renderHome();
+  current = id;
+  if (!fromHistory){ try{ history.pushState({p:id}, "", "#"+id); }catch(e){} }
   window.scrollTo(0,0);
 }
-$("tabHome").onclick = ()=>{
-  audio.pause();
-  // série en cours : confirmation intégrée à la page
-  if (quiz && !$("quiz").classList.contains("hidden") && quiz.i > 0 || (quiz && !$("quiz").classList.contains("hidden") && quiz.qs[0].answered)){
-    $("homeConfirm").classList.remove("hidden");
+function leaveQuizTo(target){
+  if (current==="quiz" && quiz && (quiz.i>0 || quiz.qs[quiz.i]?.answered)){
+    audio.pause();
+    $("homeConfirm").classList.remove("hidden"); $("homeConfirm").dataset.to = target;
+    window.scrollTo(0,0);
     return;
   }
-  show("setup");
-};
-$("hcYes").onclick = ()=>{ $("homeConfirm").classList.add("hidden"); quiz = null; show("setup"); };
-$("hcNo").onclick = ()=>{ $("homeConfirm").classList.add("hidden"); };
-$("tabQuiz").onclick =()=>{ audio.pause(); show(quiz && !$("result").classList.contains("hidden") ? "result" : "setup"); };
-$("tabLib").onclick = ()=>{ audio.pause(); renderLibrary(); show("library"); };
+  show(target);
+}
+$("backBtn").onclick = ()=> leaveQuizTo($("backBtn").dataset.to || "home");
+$("miniLogo").onclick = ()=> leaveQuizTo("home");
+$("hcYes").onclick = ()=>{ const t = $("homeConfirm").dataset.to || "home"; quiz = null; show(t); };
+$("hcNo").onclick = ()=> $("homeConfirm").classList.add("hidden");
+document.querySelectorAll("[data-go]").forEach(b=> b.onclick = ()=> show(b.dataset.go));
+// bouton « retour » du téléphone / navigateur
+window.addEventListener("popstate", e=>{
+  const p = e.state?.p || "home";
+  if (current==="quiz" && quiz && (quiz.i>0 || quiz.qs[quiz.i]?.answered)){
+    try{ history.pushState({p:"quiz"}, "", "#quiz"); }catch(_){}
+    leaveQuizTo(quiz.origin || "home"); return;
+  }
+  show(PAGES[p] && p!=="quiz" && p!=="result" ? p : "home", true);
+});
 
+function renderHome(){
+  const nGr = SPECIES.filter(s=>s.g==="Grillons").length, nCr = SPECIES.filter(s=>s.g==="Criquets").length, nSa = SPECIES.filter(s=>s.g==="Sauterelles").length;
+  const nRec = SPECIES.reduce((a,s)=>a+s.recs.length,0);
+  const hs = $("heroStats"); hs.innerHTML = "";
+  [`${SPECIES.length} espèces`, `${nRec} enregistrements`, `${nCr} criquets · ${nSa} sauterelles · ${nGr} grillons`].forEach(t=>hs.append(el("span",{},t)));
+  const m = new Date().getMonth()+1;
+  const n = monthSpecies(m,false).main.length;
+  $("nowBadge").textContent = n ? `${n} en ${MOIS[m-1]}` : "";
+  $("nowBadge").classList.toggle("hidden", !n);
+}
+
+if (window.innerWidth < 600) $("lFilters").removeAttribute("open");
 setPlayIcon(false);
-renderAll();
-show("setup");
+try{ history.replaceState({p:"home"}, "", location.pathname + location.search); }catch(e){}
+show("home", true);
 </script>
 </body>
 </html>
