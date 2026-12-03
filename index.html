@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2f5a22">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src https://xeno-canto.org https://*.xeno-canto.org; connect-src 'none'; font-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src https://cdn.jsdelivr.net https://xeno-canto.org https://*.xeno-canto.org; connect-src 'none'; font-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Chants d'orthoptères — Hauts-de-France</title>
 <style>
@@ -563,7 +563,7 @@ function speciesCard(sp, opts={}){
   sp.recs.forEach((r,i)=>{
     const b = el("button",{class:"mini", title:`XC${r.id} · ${r.rec} · ${r.cc} · ${r.type||""}`});
     b.innerHTML = ICON_PLAY + `<span>Son ${i+1} · ${fmtDur(r.sec)}</span>`;
-    b.onclick = ()=> toggleMini(b, r.src);
+    b.onclick = ()=> toggleMini(b, r);
     recs.append(b);
   });
   return el("div",{class:"spcard"},
@@ -774,18 +774,33 @@ audio.addEventListener("ended", ()=>{ setPlayIcon(false); onAudioEnd && onAudioE
 audio.addEventListener("pause", ()=>{ setPlayIcon(false); });
 audio.addEventListener("play", ()=>{ setPlayIcon(true); });
 function setPlayIcon(p){ $("qPlay").innerHTML = p ? ICON_PAUSE : ICON_PLAY; }
-function playSrc(src){
-  if (audio.src !== src) audio.src = src; else audio.currentTime = 0;
-  return audio.play().catch(()=>{ $("qHint").textContent = "Lecture impossible — vérifie ta connexion internet."; });
+// Sons servis par jsDelivr (copie dans le dépôt GitHub, rapide) ; xeno-canto en secours si la copie manque.
+const CDN = "https://cdn.jsdelivr.net/gh/thibautbazatolle-bit/orthoptera@main/sounds/";
+const fastSrc = rec => CDN + "XC" + rec.id + ".mp3";
+let curRec = null;
+function loadRec(rec){ curRec = rec; audio.src = fastSrc(rec); }
+async function playRec(rec, restart){
+  if (curRec !== rec) loadRec(rec); else if (restart) audio.currentTime = 0;
+  try { await audio.play(); }
+  catch(e){
+    if (e && e.name === "NotAllowedError") throw e;
+    if (audio.src.startsWith(CDN)) { audio.src = rec.src; await audio.play(); } else throw e;
+  }
+}
+// préchargement du son suivant du quiz
+const nextAudio = new Audio(); nextAudio.preload = "auto"; nextAudio.muted = true;
+function preloadRec(rec){ if (rec) nextAudio.src = fastSrc(rec); }
+function playSrc(rec){
+  return playRec(rec, true).catch(()=>{ $("qHint").textContent = "Lecture impossible — vérifie ta connexion internet."; });
 }
 let miniBtn = null;
 function setMini(btn, on){ if (!btn) return; btn.classList.toggle("playing", on); const svg = btn.querySelector("svg"); if (svg) svg.outerHTML = on ? ICON_PAUSE : ICON_PLAY; }
-function toggleMini(btn, src){
+function toggleMini(btn, rec){
   if (miniBtn === btn && !audio.paused){ audio.pause(); setMini(btn,false); return; }
   if (miniBtn) setMini(miniBtn,false);
   miniBtn = btn; setMini(btn,true);
   onAudioEnd = ()=>{ setMini(btn,false); onAudioEnd = null; };
-  audio.src = src; audio.play().catch(()=>setMini(btn,false));
+  curRec = null; playRec(rec, true).catch(()=>setMini(btn,false));
 }
 function stopAudio(){ audio.pause(); if (miniBtn) setMini(miniBtn,false); miniBtn = null; onAudioEnd = null; }
 
@@ -829,7 +844,8 @@ function showQuestion(){
   $("qHint").textContent = "Appuie pour écouter le chant";
   $("qFeedback").className = "feedback"; $("qFeedback").innerHTML = "";
   $("qNext").classList.add("hidden");
-  audio.pause(); audio.src = q.rec.src; setPlayIcon(false);
+  audio.pause(); loadRec(q.rec); setPlayIcon(false);
+  preloadRec(quiz.qs[quiz.i+1]?.rec);
   const box = $("qAnswers"); box.innerHTML = "";
   const choices = (quiz.preset && quiz.preset.tips) ? shuffle([...quiz.pool]) : choicesFor(q.sp, quiz.pool);
   for (const c of choices) box.append(el("button",{class:"ans", "data-sci":c.sci, onclick(){ answer(c); }}, c.fr, el("span",{class:"sci"}, c.sci)));
@@ -838,7 +854,7 @@ $("qPlay").onclick = ()=>{
   if (!quiz) return;
   if (!audio.paused){ audio.pause(); return; }
   const q = quiz.qs[quiz.i];
-  if (audio.ended || audio.currentTime === 0) playSrc(q.rec.src); else audio.play();
+  if (audio.ended || audio.currentTime === 0) playSrc(q.rec); else audio.play();
   $("qHint").textContent = q.answered ? "Réécouter" : "Quelle espèce chante ?";
 };
 function answer(choice){
@@ -884,7 +900,7 @@ function showResult(partial){
   $("rRetryErr").classList.toggle("hidden", !quiz.errors.length);
   for (const e of quiz.errors){
     const btn = el("button",{class:"mini"}); btn.innerHTML = ICON_PLAY + "<span>réécouter</span>";
-    btn.onclick = ()=> toggleMini(btn, e.q.rec.src);
+    btn.onclick = ()=> toggleMini(btn, e.q.rec);
     tb.append(el("tr",{},
       el("td",{}, el("strong",{}, e.q.sp.fr), el("div",{class:"muted"}, el("em",{}, e.q.sp.sci))),
       el("td",{}, e.given.fr), el("td",{}, btn)));

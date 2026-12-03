@@ -1,0 +1,46 @@
+name: Copie des sons
+
+# Copie les sons de xeno-canto dans le dépôt (dossier sounds/), d'où ils sont servis rapidement par jsDelivr.
+# Se lance quand la liste des sons (index.html) change, ou à la demande.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - ".github/scripts/fetch_sounds.py"
+      - ".github/workflows/sons.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sons
+  cancel-in-progress: false
+
+jobs:
+  sons:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Télécharger les sons manquants
+        run: python .github/scripts/fetch_sounds.py
+
+      - name: Enregistrer dans le dépôt
+        run: |
+          git add sounds/
+          if git diff --cached --quiet; then
+            echo "Aucun nouveau son."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Sons : mise à jour de la copie locale (sounds/)"
+          git pull --rebase origin main
+          git push origin HEAD:main
