@@ -48,7 +48,7 @@ Copies non modifiées d'enregistrements publiés sur [xeno-canto.org](https://xe
 | XC753794.mp3 | *Euchorthippus declivus* | CESARE_BRIZIO | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | https://xeno-canto.org/753794 |
 | XC1172590.mp3 | *Euchorthippus declivus* | Cedric Mroczko | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | https://xeno-canto.org/1172590 |
 | XC828816.mp3 | *Euchorthippus declivus* | Stanislas Wroza | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | https://xeno-canto.org/828816 |
-| XC752301.mp3 | *Gomphocerippus rufus* | Baudewijn Odé | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://xeno-canto.org/752301 |
+| XC1172849.mp3 | *Gomphocerippus rufus* | Cedric Mroczko | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | https://xeno-canto.org/1172849 |
 | XC1175269.mp3 | *Gomphocerippus rufus* | Albert Lastukhin | [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) | https://xeno-canto.org/1175269 |
 | XC752674.mp3 | *Gomphocerippus rufus* | Vincent Pourchaire | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | https://xeno-canto.org/752674 |
 | XC830587.mp3 | *Myrmeleotettix maculatus* | Fraser Simpson | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | https://xeno-canto.org/830587 |
